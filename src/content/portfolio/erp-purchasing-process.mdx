@@ -1,0 +1,123 @@
+---
+title: "Tối Ưu Hóa Quy Trình Mua Hàng ERP (Procure-to-Pay)"
+domain: "ERP & Supply Chain"
+role: "Lead Business Analyst"
+summary: "Chuẩn hóa quy trình mua sắm từ đề xuất đến thanh toán (Procure-to-Pay), giảm thiểu 35% thời gian phê duyệt và tự động hóa đối chiếu chứng từ bằng 3-Way Matching."
+businessProblem: "Doanh nghiệp duyệt yêu cầu mua hàng thủ công qua email và giấy tờ, gây chậm trễ, thất thoát vật tư và kế toán mất nhiều ngày để đối chiếu hóa đơn."
+asIsProcess: "Nhân viên gửi email yêu cầu mua hàng ➔ Quản lý duyệt ➔ Mua hàng liên hệ nhà cung cấp qua Zalo/Điện thoại ➔ Nhận hàng không đối chiếu ➔ Kế toán nhận hóa đơn và tìm kiếm email/giấy tờ liên quan."
+toBeProcess: "Tạo PR trên ERP ➔ Hệ thống tự động chuyển duyệt theo phân quyền ➔ Tạo PO tự động gửi NCC ➔ Nhập kho tích hợp mã vạch ➔ 3-Way Matching tự động kích hoạt duyệt thanh toán."
+solution: "Triển khai phân hệ Purchase & Inventory tích hợp Kế toán công nợ trên nền tảng Odoo ERP."
+artifacts: ["BPMN", "ERD", "User Story", "API Notes"]
+lessonsLearned: ["Việc chuẩn hóa quy trình nghiệp vụ quan trọng hơn cấu hình phần mềm.", "Cần đào tạo kỹ năng nhập dữ liệu chính xác cho thủ kho.", "Phân quyền hạn mức phê duyệt động giúp hệ thống linh hoạt hơn."]
+featured: true
+---
+
+# Case Study: Tối Ưu Hóa Quy Trình Mua Hàng ERP (Procure-to-Pay)
+
+## 1. Project Overview (Tổng Quan Dự Án)
+Dự án số hóa quy trình mua hàng tại một doanh nghiệp phân phối thiết bị gia dụng quy mô 500 nhân viên. Mục tiêu là xây dựng phân hệ Mua hàng (Purchase) tích hợp Kho (Inventory) và Kế toán (Accounting) trên hệ thống ERP nhằm thay thế hoàn toàn phương pháp vận hành thủ công bằng giấy và email trước đây.
+
+## 2. Business Problem (Bài Toán Doanh Nghiệp)
+* **Quy trình phê duyệt tắc nghẽn:** Đề xuất mua hàng bằng giấy thường bị thất lạc hoặc nằm chờ trên bàn làm việc của sếp, dẫn đến chậm trễ nguyên vật liệu cho kho.
+* **Không kiểm soát được đơn giá mua:** Bộ phận mua hàng tự do thương lượng giá mà không có lịch sử đối chiếu, dẫn đến giá mua chênh lệch cao.
+* **Đối chiếu chứng từ thủ công mất thời gian:** Kế toán phải lục lại PO và phiếu nhập kho bằng giấy để khớp với hóa đơn nhà cung cấp, tốn trung bình 3-5 ngày cho mỗi kỳ thanh toán.
+
+## 3. Stakeholders (Các Bên Liên Quan)
+* **Bộ phận đề xuất (Yêu cầu vật tư):** Các phòng ban vận hành.
+* **Bộ phận Mua hàng (Procurement Dept):** Nhân viên mua sắm, Trưởng bộ phận mua hàng.
+* **Bộ phận Kho (Warehouse):** Thủ kho, Nhân viên kiểm hàng.
+* **Bộ phận Kế toán (Accounting Dept):** Kế toán mua hàng, Kế toán trưởng.
+* **Ban Giám Đốc (Board of Directors):** Phê duyệt các khoản chi lớn.
+
+## 4. As-Is Process (Quy Trình Hiện Tại)
+Nhân viên viết giấy đề xuất hoặc gửi email ➔ Quản lý duyệt qua chat/email ➔ Chuyển thông tin cho phòng Mua hàng ➔ Nhân viên mua hàng tìm nhà cung cấp ngoài danh sách, đặt hàng qua điện thoại ➔ Hàng về kho được ký tay vào phiếu giao nhận ➔ Kế toán nhận hóa đơn giấy và bắt đầu dò hỏi xem ai đã mua, kho đã nhận đủ chưa.
+
+## 5. Pain Points (Điểm Đau / Nỗi Đau)
+1. **Thiếu tính minh bạch:** Ban giám đốc không biết rõ số tiền chi tiêu thực tế đã cam kết mua là bao nhiêu cho đến khi nhận hóa đơn đòi tiền.
+2. **Sai lệch tồn kho:** Hàng nhập kho không được cập nhật ngay lên hệ thống bán hàng, gây lệch thông tin bán hàng.
+3. **Rủi ro thanh toán sai:** Trả tiền cho hàng hóa bị lỗi hoặc chưa giao đủ số lượng do không có đối chiếu chéo.
+
+## 6. To-Be Process (Quy Trình Tương Lai)
+Quy trình được chuẩn hóa trên ERP như sau:
+1. Tạo phiếu **Purchase Requisition (PR)** trực tiếp trên ERP.
+2. ERP tự động định tuyến duyệt PR theo phòng ban và hạn mức tiền mặt.
+3. Chuyển PR thành **Purchase Order (PO)**, tự động gửi PDF cho Nhà cung cấp qua email hệ thống.
+4. Thủ kho quét mã vạch tạo **Good Receipt (GR)** khi nhận hàng, liên kết trực tiếp với số PO tương ứng.
+5. Kế toán nhập **Vendor Bill (Invoice)**, hệ thống tự động chạy **3-Way Matching** (Khớp PO - GR - Invoice). Nếu khớp, đổi trạng thái hóa đơn thành "Sẵn sàng thanh toán".
+
+## 7. Solution (Giải Pháp Công Nghệ)
+Triển khai hệ thống ERP với phân hệ Mua hàng, Quản lý kho và Kế toán công nợ. Cấu hình quy trình phê duyệt đa cấp động và cơ chế tự động hóa 3-Way Matching.
+
+## 8. User Stories (Danh Sách Yêu Cầu Người Dùng)
+
+### US-01: Phê Duyệt Đề Xuất Mua Hàng Theo Hạn Mức
+* **As a** Quản lý bộ phận
+* **I want to** Nhận được thông báo và duyệt/từ chối đề xuất mua hàng (PR) ngay trên ERP hoặc qua ứng dụng di động
+* **So that** Tôi có thể phê duyệt nhanh các yêu cầu cấp bách mà không cần có mặt ở văn phòng.
+* **Acceptance Criteria (AC):**
+  * **Given** Có một PR được tạo với tổng trị giá dưới 50 triệu VNĐ từ nhân viên thuộc phòng ban của tôi.
+  * **When** PR đó được gửi đi.
+  * **Then** Hệ thống gửi thông báo đẩy (push notification) trực tiếp đến tài khoản của tôi và cho phép tôi bấm nút "Duyệt" hoặc "Từ chối" kèm lý do.
+
+### US-02: Tự Động Đối Chiếu 3 Bên (3-Way Matching)
+* **As a** Kế toán mua hàng
+* **I want** Hệ thống tự động so khớp số lượng, đơn giá giữa PO, Phiếu nhập kho (GR) và Hóa đơn nhà cung cấp (Invoice)
+* **So that** Tôi chỉ phải xử lý thủ công các trường hợp có sai lệch, tiết kiệm thời gian đối chiếu.
+* **Acceptance Criteria (AC):**
+  * **Given** Một Hóa đơn NCC được nhập vào hệ thống liên kết với PO-102 và GR-102.
+  * **When** Hệ thống chạy đối chiếu.
+  * **Then** Nếu chênh lệch số lượng và đơn giá giữa 3 chứng từ = 0, trạng thái hóa đơn tự động chuyển thành "Ready to Pay". Nếu có sai lệch, hóa đơn chuyển sang trạng thái "Exception" và gửi cảnh báo cho kế toán.
+
+## 9. BPMN (Sơ Đồ Quy Trình Nghiệp Vụ)
+Quy trình Procure-to-Pay được chia thành 4 làn bơi chính trong Pool "Quy trình mua sắm":
+* **Làn 1: Bộ Phận Đề Xuất** -> Khởi tạo yêu cầu mua hàng -> Xác nhận nhận hàng.
+* **Làn 2: Quản Lý Bộ Phận** -> Xem xét & Phê duyệt yêu cầu (nếu dưới hạn mức).
+* **Làn 3: Bộ Phận Mua Hàng** -> Tạo RFQ -> Chọn Nhà cung cấp -> Lập PO gửi NCC.
+* **Làn 4: Kế Toán** -> Nhận hóa đơn -> Thực hiện 3-Way Matching -> Thanh toán.
+
+*(Sơ đồ BPMN chi tiết được mô phỏng và đính kèm trong tài liệu đặc tả dự án).*
+
+## 10. ERD (Sơ Đồ Cấu Trúc Dữ Liệu)
+Mối quan hệ giữa các thực thể cốt lõi trong cơ sở dữ liệu phân hệ Mua hàng:
+* `PurchaseRequisition` (1) ------ (N) `PurchaseRequisitionLine`
+* `PurchaseOrder` (1) ------ (N) `PurchaseOrderLine`
+* `PurchaseOrder` (1) ------ (N) `GoodReceipt` (Phiếu nhập kho)
+* `PurchaseOrder` (1) ------ (N) `VendorBill` (Hóa đơn nhà cung cấp)
+* `Vendor` (1) ------ (N) `PurchaseOrder`
+
+*Khóa ngoại (FK) kết nối:* `PurchaseOrder.vendor_id` trỏ về `Vendor.id`, `GoodReceipt.po_id` trỏ về `PurchaseOrder.id`.
+
+## 11. Wireframes (Bản Vẽ Giao Diện)
+Màn hình "Chi tiết đơn mua hàng (PO)" bao gồm:
+* **Header:** Số PO, Nhà cung cấp, Ngày đặt hàng, Trạng thái (Draft / Sent / Received / Billed).
+* **Body:** Tab "Sản phẩm" (Bảng danh sách mặt hàng, số lượng, đơn giá, thuế, thành tiền); Tab "Chứng từ liên quan" (Liên kết nhanh đến PR gốc, Phiếu nhập kho và Hóa đơn NCC).
+* **Footer:** Tổng tiền chưa thuế, Tiền thuế VAT, Tổng cộng thanh toán và nhật ký lịch sử phê duyệt hệ thống.
+
+## 12. API Design (Thiết Kế API Tích Hợp)
+API đồng bộ thông tin hóa đơn điện tử từ bên thứ ba về hệ thống ERP:
+* **Endpoint:** `POST /api/v1/purchase/invoices/sync`
+* **Request Header:** `Authorization: Bearer <token>`, `Content-Type: application/json`
+* **Request Body:**
+```json
+{
+  "invoice_no": "INV-2026-009",
+  "po_reference": "PO-10293",
+  "vendor_tax_code": "0102030405",
+  "issue_date": "2026-06-10",
+  "amount_untaxed": 45000000.0,
+  "tax_amount": 4500000.0,
+  "items": [
+    {
+      "product_code": "PROD-001",
+      "qty": 10,
+      "price_unit": 4500000.0
+    }
+  ]
+}
+```
+* **Response:** `200 OK` với body `{ "status": "success", "bill_id": 984, "matching_result": "MATCHED" }`.
+
+## 13. Lessons Learned (Bài Học Kinh Nghiệm)
+1. **Quy trình đi trước, phần mềm theo sau:** Nếu không thống nhất được quy trình phê duyệt động của doanh nghiệp từ đầu, dự án sẽ liên tục phải sửa đổi code (customization), gây trễ hạn.
+2. **Chú trọng dữ liệu master:** Thông tin nhà cung cấp, mã sản phẩm và đơn giá phải được làm sạch trước khi import vào hệ thống ERP để tránh lỗi đối chiếu sau này.
+3. **Đào tạo người dùng cuối (End-user Training):** Sự chống đối của nhân viên mua hàng và thủ kho đối với phần mềm mới là rủi ro lớn nhất. Cần xây dựng tài liệu hướng dẫn cực kỳ ngắn gọn và trực quan.

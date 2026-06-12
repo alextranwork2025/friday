@@ -1,0 +1,60 @@
+---
+title: "ERD Là Gì? Kỹ Năng Thiết Kế Sơ Đồ Thực Thể Quan Hệ Cho BA"
+excerpt: "ERD (Entity Relationship Diagram) là xương sống của cơ sở dữ liệu. Hướng dẫn BA cách chuyển đổi yêu cầu nghiệp vụ thành mô hình dữ liệu quan hệ."
+category: "ERD"
+tags: ["ERD", "Database", "Hệ thống"]
+publishedAt: "2026-06-05"
+featured: false
+readingTime: "5 phút đọc"
+seoTitle: "ERD Là Gì? Hướng Dẫn Vẽ Sơ Đồ Thực Thể Quan Hệ ERD"
+seoDescription: "ERD là gì? Khám phá cách BA thiết kế mô hình dữ liệu quan hệ (Entity, Attribute, Relationship) và cách vẽ ERD chuẩn cho dự án phần mềm."
+---
+
+## ERD Là Gì?
+
+**ERD** viết tắt của **Entity Relationship Diagram** (Sơ đồ mối quan hệ giữa các thực thể). Đây là một bản vẽ trực quan thể hiện cấu trúc dữ liệu của một hệ thống thông tin, bằng cách chỉ ra các thực thể (bảng dữ liệu), các thuộc tính (trường thông tin) và mối quan hệ giữa các thực thể đó.
+
+Đối với Business Analyst, ERD là công cụ trung gian quan trọng để xác nhận với khách hàng về những thông tin cần lưu trữ, đồng thời là đầu vào kỹ thuật thiết yếu cho đội ngũ Database Administrator (DBA) và Developer thiết kế bảng vật lý.
+
+---
+
+## 3 Thành Phần Cốt Lõi Của Sơ Đồ ERD
+
+Khi phân tích dữ liệu để vẽ ERD, bạn cần xác định rõ 3 thành phần sau:
+
+### 1. Entity (Thực thể)
+Là một đối tượng, sự vật hoặc khái niệm có thật và có thể xác định riêng biệt trong nghiệp vụ cần lưu trữ thông tin.
+* *Ví dụ:* `Khách hàng`, `Hóa đơn`, `Sản phẩm`, `Lớp học`.
+* Ký hiệu: Hình chữ nhật có tên thực thể (thường là danh từ viết hoa).
+
+### 2. Attribute (Thuộc tính)
+Là các đặc điểm hoặc thông tin mô tả cho thực thể đó.
+* *Ví dụ:* Thực thể `Khách hàng` có các thuộc tính: `Mã khách hàng` (Khóa chính), `Họ tên`, `Số điện thoại`, `Địa chỉ`.
+* Ký hiệu: Hình elip liên kết với thực thể tương ứng (trong mô hình logic thường biểu diễn dạng danh sách trường trong bảng).
+
+### 3. Relationship (Mối quan hệ)
+Cách thức mà các thực thể liên kết với nhau. Mối quan hệ được xác định bởi tính bản số (Cardinality):
+* **Một - Một (1:1):** Một thực thể A chỉ liên kết với tối đa một thực thể B. (Ví dụ: Một `Nhân viên` chỉ có một `Hợp đồng lao động` chính thức).
+* **Một - Nhiều (1:N):** Một thực thể A có thể liên kết với nhiều thực thể B, nhưng một B chỉ thuộc về một A. (Ví dụ: Một `Lớp học` có nhiều `Học sinh`).
+* **Nhiều - Nhiều (N:M):** Một A liên kết với nhiều B và ngược lại. (Ví dụ: Một `Học sinh` đăng ký học nhiều `Môn học`, một `Môn học` có nhiều `Học sinh`). *Lưu ý: Trong cơ sở dữ liệu quan hệ vật lý, mối quan hệ N:M cần được tách thành 2 quan hệ 1:N thông qua một bảng trung gian.*
+
+---
+
+## Vai Trò Của ERD Trong Việc Xác Định Scope Hệ Thống
+
+Thiết kế ERD sai hoặc thiếu thực thể sẽ trực tiếp dẫn đến việc thiếu tính năng phần mềm.
+* Nếu thiếu bảng `Lịch sử giá`, hệ thống ERP của bạn không thể truy xuất giá cũ của sản phẩm tại thời điểm 3 tháng trước.
+* Nếu không tổ chức bảng `Phân quyền`, bạn không thể cài đặt cơ chế bảo mật linh hoạt cho người dùng.
+
+Để hiểu cách một ERD đồ sộ được xây dựng từ quy trình nghiệp vụ thực tế, hãy xem chi tiết tại case study [School Management System](/portfolio/school-management-system). Ở đây, cấu trúc dữ liệu gồm Học sinh, Giáo viên, Lớp học, Khóa học và Kết quả học tập được mô hình hóa chặt chẽ để đảm bảo hệ thống vận hành trơn tru.
+
+---
+
+## Quy Trình Vẽ ERD Cho Một BA
+
+1. **Xác định các thực thể:** Liệt kê tất cả danh từ/khái niệm quan trọng cần quản lý thông tin.
+2. **Xác định mối quan hệ:** Đặt câu hỏi chéo giữa các thực thể để tìm Cardinality (1:1, 1:N, N:M).
+3. **Thêm thuộc tính và xác định khóa:** Định nghĩa khóa chính (Primary Key - PK) cho từng thực thể và khóa ngoại (Foreign Key - FK) để tạo mối liên kết.
+4. **Chuẩn hóa sơ đồ:** Tách các mối quan hệ Nhiều - Nhiều và tối ưu hóa để tránh dư thừa dữ liệu (Data Redundancy).
+
+Nắm vững cách xây dựng sơ đồ ERD sẽ giúp bạn tự tin làm việc với cả khách hàng nghiệp vụ lẫn các kỹ sư công nghệ khó tính nhất!

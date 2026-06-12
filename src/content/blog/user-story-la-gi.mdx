@@ -1,0 +1,67 @@
+---
+title: "Cách Viết User Story Và Tiêu Chí Nghiệm Thu (Acceptance Criteria) Cho BA"
+excerpt: "User Story là ngôn ngữ chung trong Agile. Hướng dẫn chi tiết cách viết User Story chuẩn INVEST và thiết kế Acceptance Criteria rõ ràng."
+category: "User Story"
+tags: ["User Story", "Agile", "Acceptance Criteria"]
+publishedAt: "2026-06-07"
+featured: false
+readingTime: "4 phút đọc"
+seoTitle: "Cách Viết User Story & Acceptance Criteria Cho BA"
+seoDescription: "Hướng dẫn viết User Story theo template chuẩn Agile và thiết kế tiêu chí nghiệm thu Acceptance Criteria (Scenario-based) cho BA."
+---
+
+## User Story Là Gì?
+
+Trong phát triển phần mềm theo phương pháp Agile/Scrum, **User Story** là một mô tả ngắn gọn, đơn giản về một tính năng hoặc yêu cầu phần mềm dưới góc nhìn của người dùng cuối (end-user).
+
+User Story không tập trung vào giải pháp kỹ thuật (làm thế nào) mà tập trung vào **giá trị** mà tính năng đó mang lại cho người dùng (tại sao và để làm gì).
+
+---
+
+## Cấu Trúc Standard Của Một User Story
+
+Một User Story tiêu chuẩn luôn được viết dưới dạng công thức (Template):
+
+> **As a** `<type of user>` (Với vai trò là...)  
+> **I want to** `<perform some action>` (Tôi muốn thực hiện hành động...)  
+> **So that** `<achieve some goal/value>` (Để đạt được giá trị/mục tiêu...)
+
+*Ví dụ:*
+* **Chưa tốt:** Hệ thống cần có nút gửi mã OTP qua SMS khi đăng ký tài khoản. (Đây là mô tả giải pháp kỹ thuật).
+* **Tốt (User Story):**  
+  * **As a** Khách hàng mới đăng ký tài khoản  
+  * **I want to** Nhận mã OTP bảo mật qua tin nhắn điện thoại để kích hoạt tài khoản  
+  * **So that** Tôi chắc chắn tài khoản của mình được xác thực an toàn và không bị giả mạo thông tin.
+
+---
+
+## Tiêu Chí Nghiệm Thu (Acceptance Criteria - AC)
+
+Một User Story không bao giờ hoàn chỉnh nếu thiếu **Acceptance Criteria (AC)**. AC định nghĩa ranh giới của câu chuyện, chỉ rõ những điều kiện nào phần mềm phải đáp ứng để được coi là hoàn thành (Done).
+
+Cách viết AC phổ biến và dễ hiểu nhất là dùng định dạng **Gherkin (Given-When-Then)**:
+
+* **Scenario:** Xác thực thành công mã OTP đăng ký.
+  * **Given:** Người dùng đang ở màn hình nhập mã OTP và hệ thống đã gửi OTP về số điện thoại của họ.
+  * **When:** Người dùng nhập đúng mã OTP đang hoạt động và bấm "Xác nhận".
+  * **Then:** Hệ thống hiển thị thông báo "Kích hoạt tài khoản thành công" và tự động chuyển hướng người dùng sang trang thiết lập mật khẩu mới.
+
+* **Scenario:** Nhập sai mã OTP quá số lần quy định.
+  * **Given:** Người dùng nhập sai OTP 4 lần liên tiếp trước đó.
+  * **When:** Người dùng nhập sai OTP lần thứ 5 và bấm "Xác nhận".
+  * **Then:** Hệ thống khóa tính năng nhập OTP trong vòng 15 phút và hiển thị thông báo yêu cầu thử lại sau.
+
+---
+
+## Tiêu Chuẩn Vàng INVEST Cho User Story
+
+Để đánh giá một User Story có chất lượng cao, các BA thường đối chiếu với bộ tiêu chí **INVEST**:
+
+1. **I - Independent (Độc lập):** Các Story nên hạn chế phụ thuộc chéo vào nhau để dễ dàng phân bổ vào các Sprint khác nhau.
+2. **N - Negotiable (Có thể thương lượng):** Story không phải là một hợp đồng cứng nhắc, nó là điểm khởi đầu cho cuộc hội thoại giữa BA và Developer để tìm ra phương án tối ưu.
+3. **V - Valuable (Có giá trị):** Phải mang lại giá trị thực tế cho người dùng hoặc doanh nghiệp.
+4. **E - Estimable (Có thể ước lượng):** Developer có thể ước lượng được độ phức tạp và thời gian thực hiện.
+5. **S - Small (Nhỏ gọn):** Story đủ nhỏ để có thể thiết kế, code và test hoàn tất trong một Sprint (thường từ 1-2 tuần).
+6. **T - Testable (Có thể kiểm thử):** Phải có tiêu chí nghiệm thu rõ ràng để Tester có thể viết Test Cases tương ứng.
+
+Viết User Story tốt giúp giảm thiểu hiểu lầm và tăng tốc độ bàn giao sản phẩm của cả đội ngũ. Hãy luyện tập thói quen tư duy đặt người dùng làm trung tâm trong mọi yêu cầu của bạn!

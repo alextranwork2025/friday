@@ -1,0 +1,130 @@
+---
+title: "Số Hóa Quản Lý Lớp Học & Kết Quả Học Tập (School Management System)"
+domain: "Education Technology (EdTech)"
+role: "Senior Business Analyst"
+summary: "Thiết kế hệ thống quản lý trường học tích hợp, số hóa hồ sơ học sinh, phân lịch giảng dạy cho giáo viên và theo dõi kết quả học tập tự động."
+businessProblem: "Nhà trường quản lý thông tin học sinh và điểm số bằng sổ sách và file Excel riêng lẻ của từng giáo viên. Việc tính điểm trung bình học kỳ thủ công dễ sai lệch và phụ huynh không nhận được báo cáo kết quả học tập kịp thời."
+asIsProcess: "Giáo viên chấm điểm giấy ➔ Nhập file Excel cá nhân ➔ Gửi file Excel cho Tổ trưởng bộ phận ➔ Tổng hợp thủ công gửi văn phòng trường để in sổ điểm gửi phụ huynh qua bưu điện hoặc họp phụ huynh cuối kỳ."
+toBeProcess: "Giáo viên nhập điểm trực tiếp trên hệ thống qua tài khoản cá nhân ➔ Hệ thống tự động tính điểm trung bình môn, trung bình học kỳ theo công thức cấu hình sẵn ➔ Đẩy kết quả lên ứng dụng di động của phụ huynh."
+solution: "Phát triển hệ thống School ERP Core tích hợp cổng thông tin Portal dành cho Giáo viên, Học sinh và Phụ huynh."
+artifacts: ["ERD", "User Story", "Wireframe", "API Notes"]
+lessonsLearned: ["Công thức tính điểm trung bình cần được thiết kế dưới dạng tham số cấu hình (Parameter) để dễ dàng thay đổi theo thông tư mới của Bộ Giáo dục.", "Tính năng phân quyền cần thiết kế chi tiết để giáo viên môn này không sửa được điểm môn khác.", "Cổng thông tin phụ huynh cần có cơ chế bảo mật thông tin cá nhân cao."]
+featured: true
+---
+
+# Case Study: Số Hóa Quản Lý Lớp Học & Kết Quả Học Tập (School Management System)
+
+## 1. Project Overview (Tổng Quan Dự Án)
+Dự án phát triển hệ thống quản lý trường học (School Management System) cho một hệ thống trường tư thục liên cấp (Tiểu học đến THPT) gồm 3 cơ sở với hơn 2.000 học sinh. Hệ thống số hóa toàn bộ vòng đời học tập của học sinh từ lúc tuyển sinh, phân lớp, chấm điểm đến khi tốt nghiệp.
+
+## 2. Business Problem (Bài Toán Doanh Nghiệp)
+* **Phân tán dữ liệu:** Hồ sơ học sinh nằm ở văn phòng trường, lịch dạy nằm ở phòng đào tạo, còn điểm số nằm ở Excel của giáo viên bộ môn.
+* **Sai sót khi tính toán điểm trung bình:** Các công thức tính điểm (hệ số 1, hệ số 2, hệ số 3) được giáo viên tự thiết lập trên Excel dẫn đến sai sót ngẫu nhiên khi tính điểm trung bình học kỳ.
+* **Kênh liên lạc kém hiệu quả:** Phụ huynh chỉ nhận được thông tin kết quả học tập của con em mình vào cuối học kỳ thông qua sổ liên lạc giấy, không thể đồng hành cùng con trong suốt quá trình học.
+
+## 3. Stakeholders (Các Bên Liên Quan)
+* **Ban Giám Hiệu (School Board):** Theo dõi chất lượng đào tạo tổng thể và phê duyệt báo cáo.
+* **Phòng Đào Tạo (Academic Dept):** Phân chia lịch giảng dạy, xếp lớp học, quản lý danh mục môn học.
+* **Giáo viên (Teachers):** Điểm danh học sinh, nhập điểm số, nhận xét quá trình học tập.
+* **Học sinh & Phụ huynh (Students & Parents):** Xem thời khóa biểu, theo dõi điểm số, nhận thông báo từ nhà trường.
+
+## 4. As-Is Process (Quy Trình Hiện Tại)
+Giáo viên ghi điểm vào sổ cá nhân -> Cuối tháng/cuối kỳ gõ điểm vào file Excel -> Gửi email file Excel cho Văn phòng trường -> Nhân viên văn phòng copy-paste dồn các file Excel thành một bảng điểm tổng hợp -> Tính toán điểm trung bình bằng Excel -> In ra giấy gửi phụ huynh.
+
+## 5. Pain Points (Điểm Đau / Nỗi Đau)
+1. **Rủi ro mất dữ liệu:** Hỏng file Excel hoặc mất sổ điểm giấy của giáo viên.
+2. **Khó kiểm soát lịch sử chỉnh sửa:** Điểm số có thể bị thay đổi tùy tiện mà không lưu lại dấu vết (audit log) ai đã sửa và sửa khi nào.
+3. **Chậm trễ thông tin:** Phụ huynh chỉ biết con bị học lực yếu khi đã kết thúc học kỳ, không kịp thời hỗ trợ con em.
+
+## 6. To-Be Process (Quy Trình Tương Lai)
+1. Phòng Đào tạo phân lớp và gán Giáo viên chủ nhiệm, Giáo viên bộ môn trên hệ thống.
+2. Hệ thống tự động tạo sổ điểm điện tử trống cho từng lớp dựa trên phân công giảng dạy.
+3. Giáo viên bộ môn đăng nhập, nhập điểm thành phần (miệng, 15 phút, 1 tiết, học kỳ). Hệ thống tự động khóa sổ điểm sau ngày thi quy định.
+4. Hệ thống tự động tính toán điểm trung bình môn và điểm trung bình học kỳ theo quy chế hiện hành.
+5. Kết quả học tập được hiển thị ngay lập tức trên Mobile App dành cho Phụ huynh.
+
+## 7. Solution (Giải Pháp Công Nghệ)
+Xây dựng nền tảng School ERP chạy trên nền Web cho ban giám hiệu và giáo viên, đồng thời phát triển ứng dụng di động Native App dành riêng cho Phụ huynh và Học sinh để theo dõi kết quả học tập và thông báo thời gian thực.
+
+## 8. User Stories (Danh Sách Yêu Cầu Người Dùng)
+
+### US-01: Nhập Điểm Và Khóa Sổ Điểm Tự Động
+* **As a** Giáo viên bộ môn
+* **I want to** Nhập điểm số của học sinh lớp tôi dạy trên giao diện web và khóa sổ điểm sau khi kết thúc hạn nhập điểm
+* **So that** Bảo vệ tính toàn vẹn của điểm số và tránh việc thay đổi điểm số trái phép sau thời hạn quy định.
+* **Acceptance Criteria (AC):**
+  * **Given** Tôi đang ở màn hình Sổ điểm lớp 10A1 môn Toán học kỳ 1.
+  * **When** Ngày hiện tại nằm trong khoảng thời hạn cho phép nhập điểm.
+  * **Then** Tôi có thể nhập điểm, sửa điểm và bấm "Lưu".
+  * **When** Hạn nhập điểm (ví dụ: ngày 20/12) đã qua.
+  * **Then** Hệ thống tự động chuyển bảng điểm sang trạng thái "Locked", ẩn tất cả nút sửa đổi điểm và ghi nhận mọi lượt truy cập xem điểm vào Audit Log.
+
+### US-02: Phụ Huynh Xem Bảng Điểm Quá Trình
+* **As a** Phụ huynh học sinh
+* **I want to** Xem bảng điểm chi tiết của con theo thời gian thực trên điện thoại di động
+* **So that** Tôi biết được tình hình học tập hàng tuần của con để kịp thời đôn đốc và động viên.
+* **Acceptance Criteria (AC):**
+  * **Given** Con tôi được giáo viên nhập điểm mới trên hệ thống.
+  * **When** Tôi mở ứng dụng di động và truy cập mục "Kết quả học tập".
+  * **Then** Hệ thống hiển thị điểm số mới nhất cùng thông báo đẩy (push notification) chi tiết: "Môn Toán - Điểm 1 tiết: 9.0".
+
+## 9. BPMN (Sơ Đồ Quy Trình Nghiệp Vụ)
+Quy trình nhập điểm và phê duyệt sửa điểm sau khóa sổ:
+* Bước 1: Giáo viên nhập điểm -> Hệ thống tự động tính điểm -> Hết hạn tự động khóa.
+* Bước 2 (Yêu cầu sửa điểm sau khóa sổ): Giáo viên tạo phiếu đề xuất sửa điểm (nêu rõ lý do) -> Gửi Hiệu phó đào tạo -> Hiệu phó duyệt trên ERP -> Hệ thống mở khóa tạm thời trong 24h để giáo viên sửa điểm -> Tự động khóa lại và lưu lịch sử thay đổi cũ/mới.
+
+## 10. ERD (Sơ Đồ Cấu Trúc Dữ Liệu)
+Cấu trúc cơ sở dữ liệu hệ thống quản lý học tập:
+* `Student` (1) ------ (N) `Enrollment` (Đăng ký lớp học)
+* `Class` (1) ------ (N) `Enrollment`
+* `Class` (1) ------ (N) `SubjectTeacher` (Phân công giảng dạy)
+* `Teacher` (1) ------ (N) `SubjectTeacher`
+* `Subject` (1) ------ (N) `SubjectTeacher`
+* `Enrollment` (1) ------ (N) `Grade` (Sổ điểm chi tiết)
+* `GradeComponent` (1) ------ (N) `Grade` (Loại điểm: miệng, 15p, 1 tiết, thi kỳ)
+
+*Khóa chính và khóa ngoại:* Bảng `Grade` chứa `enrollment_id` (FK), `subject_teacher_id` (FK), `grade_component_id` (FK) và `score` (double).
+
+## 11. Wireframes (Bản Vẽ Giao Diện)
+Giao diện "Sổ điểm lớp học trực tuyến" cho giáo viên:
+* **Bộ lọc:** Chọn Năm học, Khối học, Lớp học, Môn học, Học kỳ.
+* **Bảng nhập điểm (Grid):**
+  * Cột 1: STT
+  * Cột 2: Mã Học Sinh
+  * Cột 3: Họ và Tên
+  * Nhóm cột Điểm thường xuyên: Điểm miệng, Điểm 15 phút (cho phép nhập nhiều cột)
+  * Nhóm cột Điểm định kỳ: Điểm 1 tiết
+  * Cột Điểm học kỳ: Điểm thi cuối kỳ
+  * Cột Điểm trung bình môn: Hệ thống tự động tính (read-only)
+* **Hành động:** Nút "Lưu tạm", Nút "Khóa sổ điểm & Gửi báo cáo".
+
+## 12. API Design (Thiết Kế API)
+API lấy danh sách điểm số của một học sinh dành cho Mobile App phụ huynh:
+* **Endpoint:** `GET /api/v1/students/{student_id}/grades`
+* **Query Params:** `semester=1`, `academic_year=2026-2027`
+* **Response Body:**
+```json
+{
+  "student_id": "STUD-8923",
+  "student_name": "Nguyen Minh Tri",
+  "class_name": "10A1",
+  "semester": 1,
+  "grades": [
+    {
+      "subject_name": "Toán học",
+      "teacher_name": "Tran Minh Binh",
+      "details": {
+        "oral": [8.0, 9.0],
+        "quiz_15m": [8.5],
+        "test_45m": [9.0],
+        "final_exam": 8.5
+      },
+      "average_score": 8.6
+    }
+  ]
+}
+```
+
+## 13. Lessons Learned (Bài Học Kinh Nghiệm)
+1. **Thiết kế linh hoạt công thức tính điểm:** Cơ chế tính điểm học sinh thay đổi rất thường xuyên theo chính sách của Bộ Giáo dục. Không được hardcode công thức trong code mà cần lưu trữ cấu hình trọng số hệ số điểm trong cơ sở dữ liệu.
+2. **Quản lý lịch sử thay đổi điểm (Audit Trail):** Điểm số là dữ liệu nhạy cảm liên quan đến kết quả học tập của học sinh. Mọi thao tác sửa đổi điểm số sau khi đã lưu bắt buộc phải ghi lại nhật ký: Người sửa, Thời gian, Điểm cũ, Điểm mới và Lý do sửa.
