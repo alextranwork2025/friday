@@ -64,13 +64,13 @@ function HeroIllustration() {
       <div className="absolute top-4 left-0 z-20 bg-white dark:bg-zinc-900 border border-black dark:border-white p-3 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] dark:shadow-[3px_3px_0px_0px_rgba(255,255,255,1)] flex flex-col gap-1.5 w-36 animate-bounce" style={{ animationDuration: '4s' }}>
         <div className="flex items-center gap-1.5">
           <Workflow className="w-3.5 h-3.5 text-black dark:text-white" />
-          <span className="text-[10px] font-extrabold uppercase tracking-wider text-black dark:text-white">Workflow</span>
+          <span className="text-[10px] font-extrabold uppercase tracking-wider text-black dark:text-white">Quy trình</span>
         </div>
         {/* Mini Diagram representation */}
         <div className="flex items-center gap-1 mt-0.5">
           <div className="w-3 h-3 rounded-full border border-black dark:border-white"></div>
           <div className="w-3 h-[1px] bg-black dark:bg-white"></div>
-          <div className="w-6 h-4 border border-black dark:border-white flex items-center justify-center text-[7px] font-bold">Task</div>
+          <div className="w-6 h-4 border border-black dark:border-white flex items-center justify-center text-[7px] font-bold">Nhiệm vụ</div>
           <div className="w-3 h-[1px] bg-black dark:bg-white"></div>
           <div className="w-3 h-3 rotate-45 border border-black dark:border-white"></div>
         </div>
@@ -80,16 +80,16 @@ function HeroIllustration() {
       <div className="absolute top-10 right-0 z-20 bg-white dark:bg-zinc-900 border border-black dark:border-white p-3 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] dark:shadow-[3px_3px_0px_0px_rgba(255,255,255,1)] flex flex-col gap-1 w-40 animate-bounce" style={{ animationDuration: '5s', animationDelay: '1s' }}>
         <div className="flex items-center gap-1.5">
           <FileText className="w-3.5 h-3.5 text-black dark:text-white" />
-          <span className="text-[10px] font-extrabold uppercase tracking-wider text-black dark:text-white">Requirement</span>
+          <span className="text-[10px] font-extrabold uppercase tracking-wider text-black dark:text-white">Yêu cầu</span>
         </div>
         <div className="space-y-1 mt-1 text-[8px] font-semibold text-zinc-600 dark:text-zinc-400">
           <div className="flex items-center gap-1">
             <div className="w-2.5 h-2.5 border border-black dark:border-white flex items-center justify-center"><Check className="w-2 h-2 stroke-[3]" /></div>
-            <span>Business Rules defined</span>
+            <span>Đã định nghĩa Quy tắc nghiệp vụ</span>
           </div>
           <div className="flex items-center gap-1">
             <div className="w-2.5 h-2.5 border border-black dark:border-white flex items-center justify-center"><Check className="w-2 h-2 stroke-[3]" /></div>
-            <span>MVP Scope frozen</span>
+            <span>Đã chốt phạm vi MVP</span>
           </div>
         </div>
       </div>
@@ -98,7 +98,7 @@ function HeroIllustration() {
       <div className="absolute bottom-6 left-2 z-20 bg-white dark:bg-zinc-900 border border-black dark:border-white p-3 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] dark:shadow-[3px_3px_0px_0px_rgba(255,255,255,1)] flex flex-col gap-1 w-36 animate-bounce" style={{ animationDuration: '4.5s', animationDelay: '0.5s' }}>
         <div className="flex items-center gap-1.5">
           <Database className="w-3.5 h-3.5 text-black dark:text-white" />
-          <span className="text-[10px] font-extrabold uppercase tracking-wider text-black dark:text-white">Diagram (ERD)</span>
+          <span className="text-[10px] font-extrabold uppercase tracking-wider text-black dark:text-white">Sơ đồ (ERD)</span>
         </div>
         {/* Simple visual database box schema */}
         <div className="border border-black dark:border-white text-[7px] font-mono p-1 bg-zinc-50 dark:bg-zinc-800 space-y-0.5 mt-1">
@@ -112,10 +112,10 @@ function HeroIllustration() {
       <div className="absolute bottom-10 right-4 z-20 bg-white dark:bg-zinc-900 border border-black dark:border-white p-3 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] dark:shadow-[3px_3px_0px_0px_rgba(255,255,255,1)] flex flex-col gap-1.5 w-32 animate-bounce" style={{ animationDuration: '3.8s', animationDelay: '1.5s' }}>
         <div className="flex items-center gap-1.5">
           <CheckCircle2 className="w-3.5 h-3.5 text-black dark:text-white" />
-          <span className="text-[10px] font-extrabold uppercase tracking-wider text-black dark:text-white">UAT Status</span>
+          <span className="text-[10px] font-extrabold uppercase tracking-wider text-black dark:text-white">Trạng thái UAT</span>
         </div>
         <div className="flex items-center gap-2 mt-1">
-          <span className="text-[14px] font-black tracking-tight text-black dark:text-white">94% PASSED</span>
+          <span className="text-[14px] font-black tracking-tight text-black dark:text-white">94% ĐẠT</span>
         </div>
         <div className="w-full bg-zinc-200 dark:bg-zinc-800 h-1.5 border border-black dark:border-white">
           <div className="bg-black dark:bg-white h-full" style={{ width: '94%' }}></div>
@@ -132,14 +132,14 @@ function HrmMockup() {
       <div className="flex items-center justify-between border-b border-black dark:border-zinc-800 pb-2">
         <div className="flex items-center gap-1.5">
           <div className="w-2 h-2 rounded-full bg-black dark:bg-white"></div>
-          <span className="font-bold tracking-tight uppercase">HRM Onboarding Workflow</span>
+          <span className="font-bold tracking-tight uppercase">Quy trình Onboarding HRM</span>
         </div>
         <div className="px-1.5 py-0.5 border border-black/30 dark:border-zinc-700 text-[8px] uppercase font-bold">BPMN 2.0</div>
       </div>
       {/* Swimlane visual */}
       <div className="flex-1 flex flex-col gap-2 relative">
         <div className="grid grid-cols-[50px_1fr] border-b border-black/10 dark:border-zinc-850 pb-1">
-          <span className="font-bold border-r border-black/15 pr-1 text-zinc-500">Recruiter</span>
+          <span className="font-bold border-r border-black/15 pr-1 text-zinc-500">Tuyển dụng</span>
           <div className="pl-2 flex items-center gap-2">
             <span className="p-1 border border-black dark:border-white font-bold bg-zinc-50 dark:bg-zinc-800">1. Đăng ký NS</span>
             <span className="text-zinc-400">➔</span>
@@ -147,7 +147,7 @@ function HrmMockup() {
           </div>
         </div>
         <div className="grid grid-cols-[50px_1fr] border-b border-black/10 dark:border-zinc-850 pb-1">
-          <span className="font-bold border-r border-black/15 pr-1 text-zinc-500">Employee</span>
+          <span className="font-bold border-r border-black/15 pr-1 text-zinc-500">Nhân viên</span>
           <div className="pl-2 flex items-center gap-2">
             <span className="text-zinc-300">......</span>
             <span className="p-1 border border-black dark:border-white font-bold bg-zinc-50 dark:bg-zinc-800">3. Điền Profile & Sign</span>
@@ -156,10 +156,10 @@ function HrmMockup() {
           </div>
         </div>
         <div className="grid grid-cols-[50px_1fr]">
-          <span className="font-bold border-r border-black/15 pr-1 text-zinc-500">System</span>
+          <span className="font-bold border-r border-black/15 pr-1 text-zinc-500">Hệ thống</span>
           <div className="pl-2 flex items-center gap-2">
             <span className="text-zinc-300">............</span>
-            <span className="p-1 border border-black dark:border-white font-bold bg-zinc-50 dark:bg-zinc-800">5. Kích hoạt account</span>
+            <span className="p-1 border border-black dark:border-white font-bold bg-zinc-50 dark:bg-zinc-800">5. Kích hoạt tài khoản</span>
             <span className="text-zinc-400">➔</span>
             <span className="w-3 h-3 rounded-full border-2 border-black dark:border-white flex items-center justify-center font-black">✓</span>
           </div>
@@ -176,26 +176,26 @@ function CrmMockup() {
       <div className="flex items-center justify-between border-b border-black dark:border-zinc-800 pb-2">
         <div className="flex items-center gap-1.5">
           <div className="w-2 h-2 rounded-full bg-zinc-400 dark:bg-zinc-650"></div>
-          <span className="font-bold tracking-tight uppercase">CRM Lead Funnel Discovery</span>
+          <span className="font-bold tracking-tight uppercase">Khảo sát Phễu Khách hàng CRM</span>
         </div>
-        <span className="text-[8px] uppercase font-bold text-zinc-500">Requirement Mapping</span>
+        <span className="text-[8px] uppercase font-bold text-zinc-500">Ánh xạ yêu cầu</span>
       </div>
       {/* Wireframe metrics & diagram */}
       <div className="flex-1 grid grid-cols-3 gap-2">
         <div className="border border-black dark:border-zinc-850 p-2 flex flex-col justify-between">
-          <span className="text-zinc-500 text-[8px] uppercase">1. Leads In</span>
+          <span className="text-zinc-500 text-[8px] uppercase">1. Khách hàng tiềm năng</span>
           <span className="text-sm font-bold tracking-tight">12,400</span>
           <div className="w-full bg-zinc-100 dark:bg-zinc-800 h-1 border border-black/15"></div>
         </div>
         <div className="border border-black dark:border-zinc-850 p-2 flex flex-col justify-between">
-          <span className="text-zinc-500 text-[8px] uppercase">2. Contacted</span>
+          <span className="text-zinc-500 text-[8px] uppercase">2. Đã liên hệ</span>
           <span className="text-sm font-bold tracking-tight">4,850</span>
           <div className="w-full bg-zinc-150 dark:bg-zinc-850 h-1 border border-black/15">
             <div className="bg-black dark:bg-white h-full" style={{ width: '40%' }}></div>
           </div>
         </div>
         <div className="border border-black dark:border-zinc-850 p-2 flex flex-col justify-between">
-          <span className="text-zinc-500 text-[8px] uppercase">3. Conversion</span>
+          <span className="text-zinc-500 text-[8px] uppercase">3. Tỷ lệ chuyển đổi</span>
           <span className="text-sm font-bold tracking-tight">12.5%</span>
           <div className="w-full bg-zinc-200 dark:bg-zinc-800 h-1 border border-black/15">
             <div className="bg-black dark:bg-white h-full" style={{ width: '12.5%' }}></div>
@@ -204,7 +204,7 @@ function CrmMockup() {
       </div>
       {/* Entity diagram link details */}
       <div className="p-1 border border-black/15 dark:border-zinc-800 text-[8px] text-zinc-550 dark:text-zinc-400">
-        📌 Business Rule: Lead conversion requirements must capture UTM Source and Interaction History.
+        📌 Business Rule: Yêu cầu chuyển đổi khách hàng tiềm năng phải ghi nhận UTM Source và Lịch sử tương tác.
       </div>
     </div>
   );
@@ -217,25 +217,25 @@ function VideoMockup() {
       <div className="flex items-center justify-between border-b border-black dark:border-zinc-800 pb-2">
         <div className="flex items-center gap-1.5">
           <div className="w-2.5 h-2.5 bg-black dark:bg-white flex items-center justify-center text-[7px] font-bold text-white dark:text-black">▶</div>
-          <span className="font-bold tracking-tight uppercase">Video MVP Flow Map</span>
+          <span className="font-bold tracking-tight uppercase">Sơ đồ luồng Video MVP</span>
         </div>
-        <div className="px-1 py-0.5 border border-black dark:border-white font-extrabold text-[7px]">MVP SCOPE</div>
+        <div className="px-1 py-0.5 border border-black dark:border-white font-extrabold text-[7px]">PHẠM VI MVP</div>
       </div>
       {/* Video editor wireframe */}
       <div className="flex-1 grid grid-cols-[70px_1fr] gap-2">
         <div className="border border-black/20 dark:border-zinc-800 p-1.5 flex flex-col gap-1 bg-zinc-50 dark:bg-zinc-850">
-          <span className="font-bold border-b border-black/10 dark:border-zinc-750 pb-0.5 uppercase text-[7px]">Library</span>
+          <span className="font-bold border-b border-black/10 dark:border-zinc-750 pb-0.5 uppercase text-[7px]">Thư viện</span>
           <div className="h-2 border border-black/10"></div>
           <div className="h-2 border border-black/10 bg-zinc-200 dark:bg-zinc-700"></div>
           <div className="h-2 border border-black/10"></div>
         </div>
         <div className="border border-black/30 dark:border-zinc-750 p-2 flex flex-col justify-between">
           <div className="w-full aspect-[16/9] border border-black/15 flex items-center justify-center bg-zinc-50 dark:bg-zinc-800">
-            <span className="text-[8px] text-zinc-400 font-bold uppercase">Storyboard View</span>
+            <span className="text-[8px] text-zinc-400 font-bold uppercase">Giao diện Storyboard</span>
           </div>
           <div className="flex gap-1 mt-1.5">
-            <div className="flex-1 h-3 border border-black flex items-center justify-center text-[7px] font-bold">Audio track</div>
-            <div className="flex-1 h-3 border border-black flex items-center justify-center text-[7px] font-bold">Subtitles</div>
+            <div className="flex-1 h-3 border border-black flex items-center justify-center text-[7px] font-bold">Đường âm thanh</div>
+            <div className="flex-1 h-3 border border-black flex items-center justify-center text-[7px] font-bold">Phụ đề</div>
           </div>
         </div>
       </div>
@@ -261,8 +261,8 @@ export default function Home() {
 
               {/* Title heading */}
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-black dark:text-white">
-                Hi, I’m Friday.<br />
-                I turn complex business workflows into clear software requirements.
+                Xin chào, tôi là Friday.<br />
+                Tôi biến các quy trình nghiệp vụ phức tạp thành yêu cầu phần mềm rõ ràng.
               </h1>
 
               {/* Description Paragraph */}
@@ -276,13 +276,13 @@ export default function Home() {
                   href="#articles" 
                   className="inline-flex items-center justify-center px-6 py-3 border border-black dark:border-white bg-black dark:bg-white text-sm font-bold uppercase tracking-widest text-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,0.15)] dark:hover:shadow-[4px_4px_0px_0px_rgba(255,255,255,0.15)] transition-all text-center"
                 >
-                  Read Articles
+                  Đọc bài viết
                 </Link>
                 <Link 
                   href="#case-study" 
                   className="inline-flex items-center justify-center px-6 py-3 border border-black dark:border-white bg-transparent text-sm font-bold uppercase tracking-widest text-black dark:text-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all text-center"
                 >
-                  View Case Studies
+                  Xem Case Study
                 </Link>
               </div>
 
@@ -313,12 +313,12 @@ export default function Home() {
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
             {[
-              { title: "ERP", tag: "System Design", icon: <Database className="w-5 h-5" /> },
-              { title: "EduTech", tag: "LMS & Admin", icon: <Layers className="w-5 h-5" /> },
-              { title: "BPMN", tag: "Workflows", icon: <Workflow className="w-5 h-5" /> },
-              { title: "ERD", tag: "Database Struct", icon: <Activity className="w-5 h-5" /> },
-              { title: "User Story", tag: "Agile Scope", icon: <FileText className="w-5 h-5" /> },
-              { title: "UAT", tag: "Verification", icon: <CheckCircle2 className="w-5 h-5" /> }
+              { title: "ERP", tag: "Thiết kế hệ thống", icon: <Database className="w-5 h-5" /> },
+              { title: "EduTech", tag: "LMS & Quản trị", icon: <Layers className="w-5 h-5" /> },
+              { title: "BPMN", tag: "Quy trình nghiệp vụ", icon: <Workflow className="w-5 h-5" /> },
+              { title: "ERD", tag: "Cấu trúc CSDL", icon: <Activity className="w-5 h-5" /> },
+              { title: "User Story", tag: "Phạm vi Agile", icon: <FileText className="w-5 h-5" /> },
+              { title: "UAT", tag: "Xác minh & Nghiệm thu", icon: <CheckCircle2 className="w-5 h-5" /> }
             ].map((stat, i) => (
               <div 
                 key={stat.title}
@@ -348,10 +348,10 @@ export default function Home() {
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-2xl mb-16">
             <span className="inline-block px-2 py-0.5 border border-zinc-750 text-[10px] uppercase font-bold tracking-widest text-zinc-400 mb-3">
-              Core Competencies
+              Năng lực cốt lõi
             </span>
             <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight mb-4 uppercase">
-              BA Knowledge Hub
+              Trung tâm kiến thức BA
             </h2>
             <p className="text-sm md:text-base text-zinc-400 leading-relaxed font-semibold">
               Nơi tổng hợp các bài viết thực chiến về phân tích nghiệp vụ, quy trình, tài liệu BA và cách làm việc với stakeholder trong dự án phần mềm.
@@ -361,17 +361,17 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
               {
-                title: "Business Analysis",
+                title: "Phân tích nghiệp vụ",
                 desc: "Khảo sát, đặt câu hỏi, phân tích yêu cầu và chốt phạm vi.",
                 icon: <Search className="w-8 h-8 text-zinc-300 stroke-[1.5]" />
               },
               {
-                title: "Process Modeling",
+                title: "Mô hình hóa quy trình",
                 desc: "Biểu diễn quy trình bằng BPMN, activity diagram và sequence diagram.",
                 icon: <Workflow className="w-8 h-8 text-zinc-300 stroke-[1.5]" />
               },
               {
-                title: "Documentation",
+                title: "Viết tài liệu",
                 desc: "Viết BRD, SRS, User Story, UAT và biên bản chốt phạm vi MVP.",
                 icon: <FileText className="w-8 h-8 text-zinc-300 stroke-[1.5]" />
               }
@@ -426,7 +426,7 @@ export default function Home() {
                 </div>
                 <div className="pt-4 pb-2 text-center font-mono">
                   <p className="text-xs font-black tracking-widest text-black dark:text-white">FRIDAY BA</p>
-                  <p className="text-[9px] uppercase tracking-widest text-zinc-550 dark:text-zinc-400 mt-1 font-extrabold">EST. 2020 • ERP / EDUTECH</p>
+                  <p className="text-[9px] uppercase tracking-widest text-zinc-550 dark:text-zinc-400 mt-1 font-extrabold">TỪ NĂM 2020 • ERP / EDUTECH</p>
                 </div>
               </div>
             </div>
@@ -434,10 +434,10 @@ export default function Home() {
             {/* Right Column: Narrative & Specialties */}
             <div className="lg:col-span-7 flex flex-col items-start gap-6">
               <span className="text-[10px] uppercase font-bold tracking-widest text-zinc-550 dark:text-zinc-400 border-b border-black dark:border-white pb-1">
-                Biography
+                Tiểu sử
               </span>
               <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-black dark:text-white uppercase">
-                About Me
+                Giới thiệu
               </h2>
               <p className="text-base leading-relaxed text-zinc-700 dark:text-zinc-300 font-medium">
                 Tôi là Business Analyst tập trung vào các dự án ERP và Education. Tôi thích biến các vấn đề nghiệp vụ phức tạp thành tài liệu rõ ràng, dễ hiểu và có thể triển khai được cho đội phát triển.
@@ -447,8 +447,8 @@ export default function Home() {
               <div className="w-full space-y-4 pt-2">
                 {[
                   { title: "ERP / HRM / CRM", desc: "Kinh nghiệm thực chiến khảo sát và thiết kế luồng quy trình vận hành phức tạp của doanh nghiệp." },
-                  { title: "Business Process", desc: "Chuẩn hóa và biểu diễn trực quan các quy trình nghiệp vụ thông qua BPMN & Sequence Diagrams." },
-                  { title: "Practical BA Documentation", desc: "Viết tài liệu rõ ràng, thực tiễn (BRD, SRS, User Stories) làm cầu nối tối ưu cho Dev & Stakeholders." }
+                  { title: "Quy trình nghiệp vụ", desc: "Chuẩn hóa và biểu diễn trực quan các quy trình nghiệp vụ thông qua BPMN & Sequence Diagrams." },
+                  { title: "Tài liệu BA thực chiến", desc: "Viết tài liệu rõ ràng, thực tiễn (BRD, SRS, User Stories) làm cầu nối tối ưu cho Dev & Stakeholders." }
                 ].map((item) => (
                   <div key={item.title} className="flex gap-3 items-start border-l-2 border-black dark:border-white pl-4">
                     <div className="space-y-0.5">
@@ -463,7 +463,7 @@ export default function Home() {
                 href="/about" 
                 className="mt-4 inline-flex items-center gap-2 group text-xs font-bold uppercase tracking-widest text-black dark:text-white border-b-2 border-black dark:border-white pb-1 hover:text-zinc-550 dark:hover:text-zinc-350 transition-all"
               >
-                More About Me
+                Xem thêm về tôi
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
@@ -477,10 +477,10 @@ export default function Home() {
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-16">
             <span className="inline-block px-2 py-0.5 border border-zinc-750 text-[10px] uppercase font-bold tracking-widest text-zinc-400 mb-3">
-              Portfolio
+              Hồ sơ năng lực
             </span>
             <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight mb-4 uppercase">
-              Selected Case Studies
+              Case Study tiêu biểu
             </h2>
             <p className="text-sm md:text-base text-zinc-400 leading-relaxed font-semibold">
               Một số tình huống phân tích nghiệp vụ và thiết kế giải pháp từ các dự án thực tế.
@@ -491,23 +491,23 @@ export default function Home() {
             {[
               {
                 title: "HRM Workflow Optimization",
-                vietnameseTitle: "HRM Workflow",
+                vietnameseTitle: "Tối ưu hóa quy trình HRM",
                 desc: "Chuẩn hóa quy trình onboarding, chấm công, WFH và đánh giá thử việc.",
-                tag: "ERP / Operations",
+                tag: "ERP / Vận hành",
                 mockup: <HrmMockup />
               },
               {
                 title: "CRM Discovery & Lead Flow",
-                vietnameseTitle: "CRM Discovery",
+                vietnameseTitle: "Phân tích quy trình CRM",
                 desc: "Phân tích nhu cầu quản lý khách hàng, liên hệ, trạng thái chăm sóc và lịch sử tương tác.",
-                tag: "CRM / Requirements",
+                tag: "CRM / Yêu cầu",
                 mockup: <CrmMockup />
               },
               {
                 title: "Video Generation MVP Definition",
-                vietnameseTitle: "Video Generation MVP",
+                vietnameseTitle: "Xác định MVP Tạo Video",
                 desc: "Xác định phạm vi MVP cho hệ thống tạo video từ ý tưởng, storyboard, audio và MP4.",
-                tag: "EduTech / MVP Scope",
+                tag: "EduTech / Phạm vi MVP",
                 mockup: <VideoMockup />
               }
             ].map((project) => (
@@ -537,7 +537,7 @@ export default function Home() {
                     href={`/portfolio`}
                     className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-zinc-300 hover:text-white transition-colors"
                   >
-                    View detail
+                    Xem chi tiết
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
@@ -553,17 +553,17 @@ export default function Home() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
             <div className="max-w-2xl">
               <span className="inline-block px-2 py-0.5 border border-zinc-200 dark:border-zinc-800 text-[10px] uppercase font-bold tracking-widest text-zinc-500 mb-3">
-                Knowledge Base
+                Cơ sở kiến thức
               </span>
               <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-black dark:text-white uppercase">
-                Latest Articles
+                Bài viết mới nhất
               </h2>
             </div>
             <Link 
               href="/blog" 
               className="inline-flex items-center gap-2 group text-xs font-bold uppercase tracking-widest text-black dark:text-white border-b-2 border-black dark:border-white pb-1 hover:text-zinc-550 dark:hover:text-zinc-350 transition-all self-start md:self-auto"
             >
-              All Articles
+              Tất cả bài viết
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
@@ -573,20 +573,20 @@ export default function Home() {
               {
                 title: "BA cần hỏi gì khi khảo sát nghiệp vụ ERP?",
                 desc: "Những nhóm câu hỏi giúp BA hiểu đúng vấn đề, vai trò và quy trình thực tế.",
-                tag: "Business Analysis",
-                readTime: "8 min read"
+                tag: "Phân tích nghiệp vụ",
+                readTime: "8 phút đọc"
               },
               {
                 title: "Cách viết User Story rõ ràng cho dự án MVP",
                 desc: "Từ nhu cầu người dùng đến backlog có thể triển khai và kiểm thử.",
                 tag: "User Story",
-                readTime: "6 min read"
+                readTime: "6 phút đọc"
               },
               {
                 title: "Từ quy trình nghiệp vụ đến BPMN",
                 desc: "Cách chuyển mô tả nghiệp vụ thành flow dễ hiểu cho team dự án.",
-                tag: "Workflow",
-                readTime: "10 min read"
+                tag: "Quy trình",
+                readTime: "10 phút đọc"
               }
             ].map((art) => (
               <article 
@@ -609,7 +609,7 @@ export default function Home() {
                   href={`/blog`}
                   className="inline-flex items-center gap-1 group text-xs font-bold uppercase tracking-wider text-black dark:text-white mt-6 pt-4 border-t border-zinc-150 dark:border-zinc-850 hover:text-zinc-600 dark:hover:text-zinc-350 transition-colors"
                 >
-                  Read more
+                  Đọc thêm
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                 </Link>
               </article>
@@ -623,10 +623,10 @@ export default function Home() {
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-16">
             <span className="inline-block px-2 py-0.5 border border-zinc-300 dark:border-zinc-850 text-[10px] uppercase font-bold tracking-widest text-zinc-550 dark:text-zinc-400 mb-3">
-              BA Resources
+              Tài nguyên BA
             </span>
             <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-black dark:text-white uppercase">
-              Resources for BA Fresher
+              Tài nguyên cho BA mới vào nghề
             </h2>
             <p className="text-xs sm:text-sm text-zinc-550 dark:text-zinc-400 mt-2 font-semibold">
               Tài liệu chuyên môn, checklists và biểu mẫu thực chiến giúp BA mới bắt đầu tối ưu hóa công việc.
@@ -675,7 +675,7 @@ export default function Home() {
                   onClick={() => alert(`Đang tải tài liệu: ${resource.title}`)}
                   className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-black dark:text-white border-b border-black dark:border-white pb-0.5 hover:opacity-70 transition-opacity self-start mt-2"
                 >
-                  Download Template
+                  Tải biểu mẫu
                   <ArrowDownIcon className="w-3 h-3" />
                 </button>
               </div>
@@ -692,11 +692,11 @@ export default function Home() {
             <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:20px_20px] pointer-events-none"></div>
             
             <span className="relative z-10 inline-block px-3 py-1 border border-zinc-700 text-[10px] uppercase font-mono font-bold tracking-widest text-zinc-400">
-              Let's Connect
+              Kết nối
             </span>
 
             <h2 className="relative z-10 text-3xl md:text-5xl font-black tracking-tight leading-tight uppercase max-w-2xl">
-              Let’s connect and talk about Business Analysis.
+              Hãy kết nối và thảo luận về Phân tích nghiệp vụ.
             </h2>
 
             <p className="relative z-10 text-sm md:text-base text-zinc-400 leading-relaxed font-medium max-w-xl">
@@ -708,7 +708,7 @@ export default function Home() {
                 href="mailto:friday.ba@gmail.com"
                 className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 border border-white bg-white text-xs font-bold uppercase tracking-wider text-black hover:bg-zinc-200 transition-colors"
               >
-                Contact Me
+                Liên hệ với tôi
               </a>
               <a 
                 href="https://linkedin.com/in/friday-ba" 

@@ -12,82 +12,82 @@ lessonsLearned: ["Cần tối ưu hóa trải nghiệm di động vì nhân viê
 featured: false
 ---
 
-# Case Study: Tự Động Hóa Quy Trình Duyệt Nghỉ Phép (Leave Request)
+# Case Study: Tự động hóa Quy trình Duyệt Nghỉ Phép (Leave Request)
 
-## 1. Project Overview (Tổng Quan Dự Án)
+## 1. Tổng Quan Dự Án
 Dự án cải tiến và tự động hóa quy trình quản lý nghỉ phép cho công ty giáo dục liên cấp với hơn 300 giáo viên và nhân viên. Hệ thống mới được xây dựng dưới dạng cổng thông tin tự phục vụ cho nhân viên (Employee Self-Service - ESS).
 
-## 2. Business Problem (Bài Toán Doanh Nghiệp)
+## 2. Bài Toán Doanh Nghiệp
 * **Khó quản lý số dư phép năm:** Quản lý không biết chính xác nhân viên của mình còn bao nhiêu ngày phép để duyệt nghỉ, dẫn đến duyệt quá số phép quy định.
 * **Thời gian duyệt đơn lâu:** Đơn giấy phải đi qua nhiều cấp ký tay, đôi khi mất 3-5 ngày chỉ để xin nghỉ nửa ngày.
 * **Sai lệch bảng lương cuối tháng:** Nhân sự thường xuyên bỏ sót hoặc ghi nhận sai ngày nghỉ không lương, nghỉ chế độ của giáo viên khi tính lương.
 
-## 3. Stakeholders (Các Bên Liên Quan)
+## 3. Các Bên Liên Quan
 * **Nhân viên (Employee):** Người gửi yêu cầu nghỉ phép.
 * **Quản lý trực tiếp (Line Manager):** Người duyệt đơn cấp 1.
 * **Trưởng bộ phận (Head of Dept):** Người duyệt đơn cấp 2 (đối với nghỉ dài ngày).
 * **Bộ phận Nhân sự (HR Department):** Giám sát quỹ phép, xử lý các trường hợp nghỉ đặc biệt.
 
-## 4. As-Is Process (Quy Trình Hiện Tại)
+## 4. Quy Trình Hiện Tại
 Nhân viên viết giấy hoặc nhắn tin qua Zalo/Slack cho sếp -> Sếp đồng ý -> Nhân viên tự nghỉ -> Cuối tháng, HR tổng hợp bảng chấm công gửi email yêu cầu mọi người xác nhận lại xem đã nghỉ những ngày nào để trừ phép.
 
-## 5. Pain Points (Điểm Đau / Nỗi Đau)
+## 5. Điểm Đau Nghiệp Vụ
 1. **Mất mát thông tin:** Giấy xin nghỉ phép bị thất lạc.
 2. **Không có căn cứ đối chiếu:** Không kiểm tra được số dư phép còn lại tại thời điểm xin nghỉ.
 3. **Thủ công và lãng phí:** HR mất 2 ngày mỗi tháng chỉ để tổng hợp ngày nghỉ của giáo viên từ nhiều nguồn email khác nhau.
 
-## 6. To-Be Process (Quy Trình Tương Lai)
+## 6. Quy Trình Tương Lai
 1. Nhân viên truy cập cổng thông tin ESS, hệ thống hiển thị ngay số ngày phép còn lại.
 2. Nhân viên tạo yêu cầu nghỉ phép, chọn loại phép (Nghỉ phép năm, Nghỉ ốm, Nghỉ không lương, Nghỉ thai sản).
 3. Hệ thống tự động kiểm tra số dư phép. Nếu hợp lệ, cho phép gửi đơn.
 4. Quản lý nhận thông báo phê duyệt trên hệ thống hoặc qua kênh chat tích hợp.
 5. Sau khi đơn được duyệt, hệ thống tự động cập nhật số dư phép và đồng bộ sang phân hệ Chấm công - Tính lương.
 
-## 7. Solution (Giải Pháp Công Nghệ)
+## 7. Giải Pháp Công Nghệ
 Xây dựng phân hệ nghỉ phép thông qua Portal Web cho nhân viên, tự động tính toán số dư phép năm lũy kế hàng tháng, tích hợp thông báo thời gian thực qua Email và Slack.
 
-## 8. User Stories (Danh Sách Yêu Cầu Người Dùng)
+## 8. Danh Sách Yêu Cầu Người Dùng (User Stories)
 
 ### US-01: Tạo Đơn Xin Nghỉ Phép
-* **As a** Nhân viên công ty
-* **I want to** Tạo đơn xin nghỉ phép trực tuyến và thấy ngay số phép năm còn lại của mình
-* **So that** Tôi biết chắc chắn mình có đủ ngày phép và không cần phải hỏi phòng nhân sự.
-* **Acceptance Criteria (AC):**
-  * **Given** Tôi đăng nhập vào ESS Portal và đang ở màn hình tạo đơn nghỉ phép.
-  * **When** Hệ thống tải trang.
-  * **Then** Hệ thống hiển thị số dư phép năm khả dụng của tôi tính đến ngày hiện tại.
-  * **When** Tôi chọn số ngày nghỉ vượt quá số dư phép năm khả dụng.
-  * **Then** Hệ thống hiển thị cảnh báo đỏ và tự động chuyển loại phép sang "Nghỉ không lương".
+* **Với vai trò là** Nhân viên công ty
+* **Tôi muốn** Tạo đơn xin nghỉ phép trực tuyến và thấy ngay số phép năm còn lại của mình
+* **Để** Tôi biết chắc chắn mình có đủ ngày phép và không cần phải hỏi phòng nhân sự.
+* **Tiêu chí nghiệm thu (Acceptance Criteria - AC):**
+  * **Cho biết** Tôi đăng nhập vào ESS Portal và đang ở màn hình tạo đơn nghỉ phép.
+  * **Khi** Hệ thống tải trang.
+  * **Thì** Hệ thống hiển thị số dư phép năm khả dụng của tôi tính đến ngày hiện tại.
+  * **Khi** Tôi chọn số ngày nghỉ vượt quá số dư phép năm khả dụng.
+  * **Thì** Hệ thống hiển thị cảnh báo đỏ và tự động chuyển loại phép sang "Nghỉ không lương".
 
 ### US-02: Duyệt Đơn Nghỉ Phép Nhanh
-* **As a** Quản lý trực tiếp
-* **I want to** Nhận được thông báo qua email chứa liên kết phê duyệt đơn xin nghỉ phép của nhân viên dưới quyền
-* **So that** Tôi có thể phê duyệt nhanh chỉ bằng một cú click mà không cần đăng nhập vào hệ thống chính.
-* **Acceptance Criteria (AC):**
-  * **Given** Nhân viên tạo đơn nghỉ phép thành công.
-  * **When** Đơn chuyển sang trạng thái chờ duyệt.
-  * **Then** Hệ thống gửi email tự động tới Quản lý trực tiếp với các nút "Approve" và "Reject" tích hợp sẵn token bảo mật trong URL.
+* **Với vai trò là** Quản lý trực tiếp
+* **Tôi muốn** Nhận được thông báo qua email chứa liên kết phê duyệt đơn xin nghỉ phép của nhân viên dưới quyền
+* **Để** Tôi có thể phê duyệt nhanh chỉ bằng một cú click mà không cần đăng nhập vào hệ thống chính.
+* **Tiêu chí nghiệm thu (Acceptance Criteria - AC):**
+  * **Cho biết** Nhân viên tạo đơn nghỉ phép thành công.
+  * **Khi** Đơn chuyển sang trạng thái chờ duyệt.
+  * **Thì** Hệ thống gửi email tự động tới Quản lý trực tiếp với các nút "Approve" và "Reject" tích hợp sẵn token bảo mật trong URL.
 
-## 9. BPMN (Sơ Đồ Quy Trình Nghiệp Vụ)
+## 9. Sơ Đồ Quy Trình Nghiệp Vụ (BPMN)
 Luồng xử lý đơn nghỉ phép được vẽ bằng BPMN gồm các Gateway điều kiện:
 * Nếu số ngày nghỉ `<= 2 ngày`: Chỉ cần Quản lý trực tiếp (Line Manager) phê duyệt.
 * Nếu số ngày nghỉ `> 2 ngày`: Cần thêm Trưởng bộ phận (Head of Department) phê duyệt.
 * Nếu loại phép là "Nghỉ ốm hưởng BHXH": Nhân viên phải tải lên file đính kèm (Giấy xác nhận của bệnh viện) để HR kiểm tra.
 
-## 10. ERD (Sơ Đồ Cấu Trúc Dữ Liệu)
+## 10. Sơ Đồ Cấu Trúc Dữ Liệu (ERD)
 Cấu trúc cơ sở dữ liệu phân hệ Nghỉ phép gồm các thực thể chính:
 * `Employee` (1) ------ (N) `LeaveRequest` (Yêu cầu nghỉ phép)
 * `Employee` (1) ------ (1) `LeaveAllocation` (Quỹ phép năm của từng người)
 * `LeaveType` (1) ------ (N) `LeaveRequest` (Loại nghỉ phép: phép năm, nghỉ ốm, nghỉ chế độ)
 * `LeaveRequest` (1) ------ (N) `LeaveApproval` (Nhật ký phê duyệt)
 
-## 11. Wireframes (Bản Vẽ Giao Diện)
+## 11. Bản Vẽ Giao Diện (Wireframe)
 Màn hình Dashboard nghỉ phép dành cho Nhân viên:
 * **Bên trái:** Widget hiển thị thông số: Phép năm đã dùng, Phép năm còn lại, Số ngày nghỉ ốm đã dùng trong năm.
 * **Bên phải:** Form tạo đơn xin nghỉ: Chọn ngày bắt đầu, ngày kết thúc, lý do, tài liệu đính kèm (nếu có).
 * **Bên dưới:** Bảng danh sách đơn nghỉ phép đã tạo kèm trạng thái chi tiết (Draft / Pending / Approved / Rejected).
 
-## 12. API Design (Thiết Kế API)
+## 12. Thiết Kế API
 API phê duyệt đơn nghỉ phép từ email:
 * **Endpoint:** `POST /api/v1/leaves/approve-by-token`
 * **Request Body:**
@@ -101,6 +101,6 @@ API phê duyệt đơn nghỉ phép từ email:
 ```
 * **Response:** `200 OK` với body `{ "status": "success", "message": "Leave request REQ-1002 has been successfully approved." }`.
 
-## 13. Lessons Learned (Bài Học Kinh Nghiệm)
+## 13. Bài Học Kinh Nghiệm
 1. **Thiết kế thân thiện với di động:** Đa số nhân viên và quản lý thao tác xin nghỉ/duyệt nghỉ trên điện thoại. Do đó giao diện Web Responsive hoặc App di động phải cực kỳ tối giản.
 2. **Xử lý phép năm chuyển tiếp:** Quy chế chuyển phép năm cũ sang năm mới (ví dụ: phép năm cũ được dùng đến hết 31/03 năm sau) cần được làm rõ với phòng HR để viết thuật toán kiểm tra số dư phép chính xác.

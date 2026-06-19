@@ -22,7 +22,7 @@ export function MobileNav() {
         className="inline-flex items-center justify-center p-2 rounded-none text-black hover:bg-zinc-100 dark:text-white dark:hover:bg-zinc-900 focus:outline-none border border-black dark:border-white"
         aria-expanded={isOpen}
       >
-        <span className="sr-only">Toggle Menu</span>
+        <span className="sr-only">Bật/Tắt Menu</span>
         {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
       </button>
 
@@ -37,7 +37,7 @@ export function MobileNav() {
                   "flex w-full items-center rounded-none p-3 text-sm font-bold uppercase tracking-wider transition-colors border-b border-zinc-100 dark:border-zinc-900",
                   pathname === item.href || (item.href.startsWith("/#") && pathname === "/")
                     ? "text-black dark:text-white border-black dark:border-white"
-                    : "text-zinc-500 hover:text-black dark:text-zinc-400 dark:hover:text-white"
+                    : "text-zinc-550 hover:text-black dark:text-zinc-450 dark:hover:text-white"
                 )}
               >
                 {item.title}
@@ -48,7 +48,7 @@ export function MobileNav() {
               onClick={() => setIsOpen(false)}
               className="mt-4 flex w-full items-center justify-center rounded-none border border-black dark:border-white bg-black dark:bg-white p-3 text-xs font-bold uppercase tracking-widest text-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200"
             >
-              Let’s Connect
+              Kết nối ngay
             </Link>
           </nav>
         </div>

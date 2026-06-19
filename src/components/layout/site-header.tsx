@@ -49,7 +49,7 @@ export function SiteHeader() {
             href="/#contact"
             className="hidden sm:inline-flex items-center justify-center rounded-none border border-black dark:border-white bg-black dark:bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-white dark:text-black transition-all hover:bg-zinc-800 dark:hover:bg-zinc-200 hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,0.2)] dark:hover:shadow-[3px_3px_0px_0px_rgba(255,255,255,0.2)]"
           >
-            Let’s Connect
+            Kết nối ngay
           </Link>
           <MobileNav />
         </div>

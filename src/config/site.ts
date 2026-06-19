@@ -1,7 +1,7 @@
 export const siteConfig = {
   name: "Friday BA",
-  title: "Friday BA - Business Analyst Portfolio",
-  description: "Personal brand website and portfolio of Friday BA, a Business Analyst specializing in ERP & Education.",
+  title: "Friday BA - Hồ sơ năng lực Business Analyst",
+  description: "Website thương hiệu cá nhân và hồ sơ năng lực của Friday BA, một Business Analyst chuyên về ERP & Giáo dục.",
   url: "https://friday-ba.vercel.app",
   ogImage: "https://friday-ba.vercel.app/og-image.png",
   author: {
@@ -16,11 +16,11 @@ export const siteConfig = {
   },
   mainNav: [
     {
-      title: "About",
+      title: "Giới thiệu",
       href: "/#about",
     },
     {
-      title: "Articles",
+      title: "Bài viết",
       href: "/#articles",
     },
     {
@@ -28,11 +28,11 @@ export const siteConfig = {
       href: "/#case-study",
     },
     {
-      title: "Resources",
+      title: "Tài nguyên",
       href: "/#resources",
     },
     {
-      title: "Contact",
+      title: "Liên hệ",
       href: "/#contact",
     },
   ],

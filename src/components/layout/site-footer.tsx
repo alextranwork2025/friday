@@ -49,8 +49,8 @@ export function SiteFooter() {
             <span className="font-sans text-xl font-extrabold tracking-tight text-black dark:text-white">
               Friday BA
             </span>
-            <p className="text-xs uppercase font-bold tracking-widest text-zinc-500 dark:text-zinc-400">
-              Personal Brand Website for Business Analyst
+            <p className="text-xs uppercase font-bold tracking-widest text-zinc-550 dark:text-zinc-400">
+              Website thương hiệu cá nhân của Business Analyst
             </p>
           </div>
 
@@ -92,7 +92,7 @@ export function SiteFooter() {
 
         <div className="border-t border-zinc-200 dark:border-zinc-800 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs font-medium text-zinc-550 dark:text-zinc-400">
-            &copy; {currentYear} Friday BA. All rights reserved.
+            &copy; {currentYear} Friday BA. Bảo lưu mọi quyền.
           </p>
           <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
             Business Analyst thực chiến
