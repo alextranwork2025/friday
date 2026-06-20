@@ -70,7 +70,7 @@ function HeroIllustration() {
         <div className="flex items-center gap-1 mt-0.5">
           <div className="w-3 h-3 rounded-full border border-black dark:border-white"></div>
           <div className="w-3 h-[1px] bg-black dark:bg-white"></div>
-          <div className="w-6 h-4 border border-black dark:border-white flex items-center justify-center text-[7px] font-bold">Nhiệm vụ</div>
+          <div className="w-6 h-4 border border-black dark:border-white flex items-center justify-center text-[7px] font-bold">Tasks</div>
           <div className="w-3 h-[1px] bg-black dark:bg-white"></div>
           <div className="w-3 h-3 rotate-45 border border-black dark:border-white"></div>
         </div>
