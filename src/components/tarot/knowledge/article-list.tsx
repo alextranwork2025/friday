@@ -40,9 +40,9 @@ export function ArticleList() {
   return (
     <div className="space-y-8">
       {/* Search and Filters Header */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pb-6 border-b border-tarot-border/40">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pb-6 border-b border-[#242424]/40">
         <ArticleSearch query={searchQuery} onSearchChange={setSearchQuery} />
-        <span className="text-xs text-tarot-text-muted font-sans font-light">
+        <span className="text-xs text-[#b3b3b3] font-sans font-light">
           Tìm thấy <strong>{filteredArticles.length}</strong> bài viết
         </span>
       </div>
@@ -66,8 +66,8 @@ export function ArticleList() {
           ))}
         </div>
       ) : (
-        <div className="text-center py-20 border border-dashed border-tarot-border">
-          <p className="text-tarot-text-muted font-sans text-sm font-light">
+        <div className="text-center py-20 border border-dashed border-[#242424]">
+          <p className="text-[#b3b3b3] font-sans text-sm font-light">
             Không tìm thấy bài viết nào phù hợp với từ khóa hoặc danh mục đã chọn.
           </p>
           <button
@@ -76,7 +76,7 @@ export function ArticleList() {
               setSelectedCategory(null);
               setVisibleCount(6);
             }}
-            className="text-tarot-gold text-xs font-semibold hover:underline mt-2 font-sans focus:outline-none"
+            className="text-[#f5f5f5] text-xs font-semibold hover:underline mt-2 font-sans focus:outline-none"
           >
             Đặt lại bộ lọc
           </button>

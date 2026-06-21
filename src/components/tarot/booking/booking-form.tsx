@@ -146,7 +146,7 @@ export function BookingForm() {
   };
 
   return (
-    <div className="w-full max-w-[800px] mx-auto bg-tarot-surface border border-tarot-border p-6 md:p-10 shadow-2xl">
+    <div className="w-full max-w-[800px] mx-auto bg-[#101010] border border-[#242424] p-6 md:p-10 shadow-2xl">
       <BookingStepper currentStep={step} />
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
@@ -161,10 +161,10 @@ export function BookingForm() {
         {step === 2 && (
           <div className="space-y-6">
             <div className="text-center sm:text-left space-y-2">
-              <h2 className="font-cormorant text-2xl sm:text-3xl text-tarot-text font-bold tracking-wide">
+              <h2 className="font-cormorant text-2xl sm:text-3xl text-[#f5f5f5] font-bold tracking-wide">
                 Bước 2: Chọn ngày và khung giờ hẹn
               </h2>
-              <p className="text-xs sm:text-sm text-tarot-text-muted leading-relaxed font-sans font-light">
+              <p className="text-xs sm:text-sm text-[#b3b3b3] leading-relaxed font-sans font-light">
                 Chọn ngày trống trên lịch, sau đó nhấp chọn khung giờ phù hợp với bạn.
               </p>
             </div>
@@ -172,7 +172,7 @@ export function BookingForm() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start pt-2">
               {/* Calendar Grid */}
               <div className="space-y-3">
-                <h3 className="text-xs font-bold uppercase tracking-widest text-tarot-gold font-sans text-center sm:text-left">
+                <h3 className="text-xs font-bold uppercase tracking-widest text-[#f5f5f5] font-sans text-center sm:text-left">
                   Lịch đặt hẹn tháng này
                 </h3>
                 <BookingCalendar
@@ -180,7 +180,7 @@ export function BookingForm() {
                   onSelectDate={handleDateSelect}
                 />
                 {errors.bookingDate && (
-                  <p className="text-[11px] text-tarot-error text-center sm:text-left font-sans font-medium">
+                  <p className="text-[11px] text-[#f5f5f5] text-center sm:text-left font-sans font-medium">
                     {errors.bookingDate.message}
                   </p>
                 )}
@@ -196,13 +196,13 @@ export function BookingForm() {
                       onSelectSlot={handleSlotSelect}
                     />
                     {errors.timeSlotId && (
-                      <p className="text-[11px] text-tarot-error font-sans font-medium text-center sm:text-left">
+                      <p className="text-[11px] text-[#f5f5f5] font-sans font-medium text-center sm:text-left">
                         {errors.timeSlotId.message}
                       </p>
                     )}
                   </>
                 ) : (
-                  <div className="text-center py-16 border border-dashed border-tarot-border text-tarot-text-muted font-sans text-xs flex items-center justify-center h-full">
+                  <div className="text-center py-16 border border-dashed border-[#242424] text-[#b3b3b3] font-sans text-xs flex items-center justify-center h-full">
                     Vui lòng chọn ngày để hiển thị các khung giờ trống
                   </div>
                 )}
@@ -210,7 +210,7 @@ export function BookingForm() {
             </div>
 
             {/* Stepper buttons */}
-            <div className="flex justify-between pt-4 border-t border-tarot-border/40">
+            <div className="flex justify-between pt-4 border-t border-[#242424]/40">
               <TarotButton type="button" variant="secondary" onClick={goBack}>
                 Quay lại
               </TarotButton>

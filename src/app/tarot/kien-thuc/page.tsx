@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function TarotKnowledgePage() {
   return (
-    <div className="py-12 md:py-20 bg-[#08070d]">
+    <div className="py-12 md:py-20 bg-[#050505]">
       <Container>
         {/* Simple Page Header */}
         <SectionHeading

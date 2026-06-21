@@ -12,15 +12,15 @@ export function ArticleFilters({
   onSelectCategory,
 }: ArticleFiltersProps) {
   return (
-    <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 pb-6 border-b border-tarot-border/40 select-none">
+    <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 pb-6 border-b border-[#242424]/40 select-none">
       {/* "All" button */}
       <button
         onClick={() => onSelectCategory(null)}
         className={cn(
           "px-4 py-2 text-xs font-semibold tracking-wider uppercase transition-all duration-300 border focus:outline-none rounded-none",
           selectedCategory === null
-            ? "bg-tarot-gold border-tarot-gold text-tarot-background font-bold shadow-[0_0_10px_rgba(216,190,122,0.15)]"
-            : "border-tarot-border bg-tarot-surface text-tarot-text-muted hover:border-tarot-primary hover:text-tarot-text"
+            ? "bg-white border-white text-black font-bold "
+            : "border-[#242424] bg-[#101010] text-[#b3b3b3] hover:border-white hover:text-[#f5f5f5]"
         )}
       >
         Tất cả
@@ -36,8 +36,8 @@ export function ArticleFilters({
             className={cn(
               "px-4 py-2 text-xs font-semibold tracking-wider uppercase transition-all duration-300 border focus:outline-none rounded-none",
               isSelected
-                ? "bg-tarot-gold border-tarot-gold text-tarot-background font-bold shadow-[0_0_10px_rgba(216,190,122,0.15)]"
-                : "border-tarot-border bg-tarot-surface text-tarot-text-muted hover:border-tarot-primary hover:text-tarot-text"
+                ? "bg-white border-white text-black font-bold "
+                : "border-[#242424] bg-[#101010] text-[#b3b3b3] hover:border-white hover:text-[#f5f5f5]"
             )}
           >
             {category}

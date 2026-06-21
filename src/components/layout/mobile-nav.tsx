@@ -12,7 +12,7 @@ export function MobileNav() {
   const pathname = usePathname();
 
   React.useEffect(() => {
-    setIsOpen(false);
+    queueMicrotask(() => setIsOpen(false));
   }, [pathname]);
 
   return (

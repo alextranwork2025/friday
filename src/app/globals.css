@@ -6,19 +6,30 @@
 }
 
 .tarot-theme {
-  --tarot-background: #08070d;
-  --tarot-surface: #111018;
-  --tarot-card: #181522;
-  --tarot-card-hover: #201b2d;
-  --tarot-primary: #9b7bff;
-  --tarot-primary-soft: #6f55b8;
-  --tarot-gold: #d8be7a;
-  --tarot-lavender: #b8a9d9;
-  --tarot-text: #f4f0fa;
-  --tarot-text-muted: #9c94aa;
-  --tarot-border: #2a2438;
-  --tarot-success: #77b79a;
-  --tarot-error: #d47f8d;
+  color-scheme: dark;
+  --tarot-black: #000000;
+  --tarot-background: #050505;
+  --tarot-background-soft: #0a0a0a;
+  --tarot-surface: #101010;
+  --tarot-surface-hover: #161616;
+  --tarot-card: #0d0d0d;
+  --tarot-card-elevated: #141414;
+  --tarot-white: #ffffff;
+  --tarot-white-soft: #f5f5f5;
+  --tarot-text: #f5f5f5;
+  --tarot-text-muted: #b3b3b3;
+  --tarot-text-subtle: #777777;
+  --tarot-text-disabled: #505050;
+  --tarot-border: #242424;
+  --tarot-border-strong: #3a3a3a;
+  --tarot-divider: #1c1c1c;
+  --tarot-overlay-light: rgba(255, 255, 255, 0.06);
+  --tarot-overlay-medium: rgba(255, 255, 255, 0.12);
+  --tarot-overlay-dark: rgba(0, 0, 0, 0.72);
+  background:
+    radial-gradient(circle at 50% 12%, rgba(255, 255, 255, 0.08), transparent 32%),
+    var(--tarot-background);
+  color: var(--tarot-text);
 }
 
 @theme inline {
@@ -28,18 +39,24 @@
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 
   --color-tarot-background: var(--tarot-background);
+  --color-tarot-background-soft: var(--tarot-background-soft);
   --color-tarot-surface: var(--tarot-surface);
+  --color-tarot-surface-hover: var(--tarot-surface-hover);
   --color-tarot-card: var(--tarot-card);
-  --color-tarot-card-hover: var(--tarot-card-hover);
-  --color-tarot-primary: var(--tarot-primary);
-  --color-tarot-primary-soft: var(--tarot-primary-soft);
-  --color-tarot-gold: var(--tarot-gold);
-  --color-tarot-lavender: var(--tarot-lavender);
+  --color-tarot-card-hover: var(--tarot-surface-hover);
+  --color-tarot-card-elevated: var(--tarot-card-elevated);
+  --color-tarot-white: var(--tarot-white);
+  --color-tarot-white-soft: var(--tarot-white-soft);
   --color-tarot-text: var(--tarot-text);
   --color-tarot-text-muted: var(--tarot-text-muted);
+  --color-tarot-text-subtle: var(--tarot-text-subtle);
+  --color-tarot-text-disabled: var(--tarot-text-disabled);
   --color-tarot-border: var(--tarot-border);
-  --color-tarot-success: var(--tarot-success);
-  --color-tarot-error: var(--tarot-error);
+  --color-tarot-border-strong: var(--tarot-border-strong);
+  --color-tarot-divider: var(--tarot-divider);
+  --color-tarot-overlay-light: var(--tarot-overlay-light);
+  --color-tarot-overlay-medium: var(--tarot-overlay-medium);
+  --color-tarot-overlay-dark: var(--tarot-overlay-dark);
 
   --font-cormorant: var(--font-cormorant), serif;
   --font-inter: var(--font-inter), sans-serif;
@@ -192,7 +209,7 @@ body {
   border-bottom-color: var(--tarot-border) !important;
 }
 .tarot-theme .prose blockquote {
-  border-left-color: var(--tarot-primary) !important;
+  border-left-color: var(--tarot-white) !important;
   color: var(--tarot-text) !important;
 }
 .tarot-theme .prose code {
@@ -209,8 +226,17 @@ body {
   color: var(--tarot-text) !important;
 }
 .tarot-theme .prose a {
-  color: var(--tarot-primary) !important;
+  color: var(--tarot-text) !important;
 }
 .tarot-theme .prose a:hover {
-  color: var(--tarot-gold) !important;
+  color: var(--tarot-white) !important;
+}
+
+.tarot-theme img {
+  filter: grayscale(100%) contrast(1.05);
+}
+
+.tarot-theme ::selection {
+  background: var(--tarot-white);
+  color: var(--tarot-black);
 }

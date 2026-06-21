@@ -77,12 +77,12 @@ export function BookingCalendar({ selectedDate, onSelectDate }: BookingCalendarP
         disabled={isPast}
         onClick={() => onSelectDate(formattedDate)}
         className={cn(
-          "h-10 w-full flex items-center justify-center text-xs font-semibold rounded-none border border-transparent font-sans transition-all relative focus:outline-none focus:border-tarot-primary/50",
+          "h-10 w-full flex items-center justify-center text-xs font-semibold rounded-none border border-transparent font-sans transition-all relative focus:outline-none focus:border-white/50",
           isPast
-            ? "text-tarot-text-muted/30 cursor-not-allowed"
-            : "text-tarot-text hover:bg-tarot-primary/10 hover:text-tarot-gold cursor-pointer",
-          isToday && "text-tarot-gold font-bold underline decoration-tarot-gold underline-offset-4",
-          isSelected && "bg-tarot-gold text-tarot-background font-bold hover:bg-tarot-gold hover:text-tarot-background"
+            ? "text-[#b3b3b3]/30 cursor-not-allowed"
+            : "text-[#f5f5f5] hover:bg-white/10 hover:text-[#f5f5f5] cursor-pointer",
+          isToday && "text-[#f5f5f5] font-bold underline decoration-white underline-offset-4",
+          isSelected && "bg-white text-black font-bold hover:bg-white hover:text-black"
         )}
       >
         {d}
@@ -95,10 +95,10 @@ export function BookingCalendar({ selectedDate, onSelectDate }: BookingCalendarP
   const isPrevDisabled = year === today.getFullYear() && month === today.getMonth();
 
   return (
-    <div className="w-full bg-[#111018] border border-tarot-border p-5 rounded-none select-none max-w-sm mx-auto">
+    <div className="w-full bg-[#101010] border border-[#242424] p-5 rounded-none select-none max-w-sm mx-auto">
       {/* Calendar Header */}
       <div className="flex items-center justify-between mb-4">
-        <span className="text-xs sm:text-sm font-semibold tracking-wider text-tarot-text uppercase font-sans">
+        <span className="text-xs sm:text-sm font-semibold tracking-wider text-[#f5f5f5] uppercase font-sans">
           {monthNames[month]} {year}
         </span>
         <div className="flex gap-1.5">
@@ -106,7 +106,7 @@ export function BookingCalendar({ selectedDate, onSelectDate }: BookingCalendarP
             type="button"
             disabled={isPrevDisabled}
             onClick={handlePrevMonth}
-            className="p-1.5 border border-tarot-border hover:bg-tarot-surface disabled:opacity-30 disabled:hover:bg-transparent text-tarot-text hover:text-tarot-gold transition-colors focus:outline-none"
+            className="p-1.5 border border-[#242424] hover:bg-[#101010] disabled:opacity-30 disabled:hover:bg-transparent text-[#f5f5f5] hover:text-[#f5f5f5] transition-colors focus:outline-none"
             aria-label="Tháng trước"
           >
             <ChevronLeft className="h-4 w-4" />
@@ -114,7 +114,7 @@ export function BookingCalendar({ selectedDate, onSelectDate }: BookingCalendarP
           <button
             type="button"
             onClick={handleNextMonth}
-            className="p-1.5 border border-tarot-border hover:bg-tarot-surface text-tarot-text hover:text-tarot-gold transition-colors focus:outline-none"
+            className="p-1.5 border border-[#242424] hover:bg-[#101010] text-[#f5f5f5] hover:text-[#f5f5f5] transition-colors focus:outline-none"
             aria-label="Tháng sau"
           >
             <ChevronRight className="h-4 w-4" />
@@ -125,7 +125,7 @@ export function BookingCalendar({ selectedDate, onSelectDate }: BookingCalendarP
       {/* Weekdays Label */}
       <div className="grid grid-cols-7 gap-1 text-center mb-2">
         {weekdays.map((w, idx) => (
-          <div key={idx} className="text-[10px] font-sans font-bold tracking-widest text-tarot-text-muted uppercase py-1">
+          <div key={idx} className="text-[10px] font-sans font-bold tracking-widest text-[#b3b3b3] uppercase py-1">
             {w}
           </div>
         ))}

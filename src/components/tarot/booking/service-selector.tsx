@@ -1,4 +1,4 @@
-import { Check, Clock } from "lucide-react";
+import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { tarotServices } from "@/data/tarot-services";
 import { TarotCard } from "../shared/tarot-card";
@@ -25,10 +25,10 @@ export function ServiceSelector({
   return (
     <div className="space-y-6">
       <div className="text-center sm:text-left space-y-2">
-        <h2 className="font-cormorant text-2xl sm:text-3xl text-tarot-text font-bold tracking-wide">
+        <h2 className="font-cormorant text-2xl sm:text-3xl text-[#f5f5f5] font-bold tracking-wide">
           Bước 1: Chọn gói dịch vụ trải bài
         </h2>
-        <p className="text-xs sm:text-sm text-tarot-text-muted leading-relaxed font-sans font-light">
+        <p className="text-xs sm:text-sm text-[#b3b3b3] leading-relaxed font-sans font-light">
           Vui lòng chọn 1 trong 3 gói dịch vụ dưới đây phù hợp nhất với chủ đề bạn đang băn khoăn.
         </p>
       </div>
@@ -44,24 +44,24 @@ export function ServiceSelector({
             >
               <TarotCard
                 hoverEffect
-                glow={isSelected ? "gold" : "purple"}
+                glow="line"
                 className={cn(
-                  "h-full flex flex-col justify-between items-stretch border-tarot-border p-6",
-                  isSelected && "border-tarot-gold bg-tarot-card-hover shadow-[0_0_15px_rgba(216,190,122,0.1)]"
+                  "h-full flex flex-col justify-between items-stretch border-[#242424] p-6",
+                  isSelected && "border-white bg-[#161616] "
                 )}
               >
                 <div className="space-y-4">
                   {/* Select indicator */}
                   <div className="flex justify-between items-center">
-                    <span className="text-[10px] uppercase tracking-widest text-tarot-gold font-bold">
+                    <span className="text-[10px] uppercase tracking-widest text-[#f5f5f5] font-bold">
                       {service.durationMinutes} Phút
                     </span>
                     <div
                       className={cn(
                         "h-5 w-5 rounded-full border flex items-center justify-center transition-colors",
                         isSelected
-                          ? "bg-tarot-gold border-tarot-gold text-tarot-background"
-                          : "border-tarot-border"
+                          ? "bg-white border-white text-black"
+                          : "border-[#242424]"
                       )}
                     >
                       {isSelected && <Check className="h-3 w-3 stroke-[3]" />}
@@ -69,15 +69,15 @@ export function ServiceSelector({
                   </div>
 
                   <div className="space-y-1.5">
-                    <h3 className="font-cormorant text-xl text-tarot-text font-bold">
+                    <h3 className="font-cormorant text-xl text-[#f5f5f5] font-bold">
                       {service.name}
                     </h3>
-                    <p className="text-[11px] text-tarot-text-muted leading-relaxed font-sans font-light">
+                    <p className="text-[11px] text-[#b3b3b3] leading-relaxed font-sans font-light">
                       {service.shortDescription}
                     </p>
                   </div>
 
-                  <div className="text-tarot-text font-sans font-bold text-base sm:text-lg border-t border-tarot-border/30 pt-3">
+                  <div className="text-[#f5f5f5] font-sans font-bold text-base sm:text-lg border-t border-[#242424]/30 pt-3">
                     {formatPrice(service.price)}
                   </div>
                 </div>
@@ -87,7 +87,7 @@ export function ServiceSelector({
         })}
       </div>
 
-      <div className="flex justify-end pt-4 border-t border-tarot-border/40">
+      <div className="flex justify-end pt-4 border-t border-[#242424]/40">
         <TarotButton
           variant="primary"
           disabled={!selectedServiceId}

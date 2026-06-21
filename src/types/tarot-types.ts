@@ -45,3 +45,59 @@ export type TarotBooking = {
   note?: string;
   acceptedPolicy: boolean;
 };
+
+export type TarotLessonSuit = "wands" | "cups" | "swords" | "pentacles";
+
+export type TarotLessonStatus = "published" | "coming_soon";
+
+export type TarotLesson = {
+  id: string;
+  order: number;
+  slug: string;
+  nameEnglish: string;
+  nameVietnamese: string;
+  arcana: "major" | "minor";
+  suit?: TarotLessonSuit;
+  rank?: string;
+  cardNumber?: number;
+  durationMinutes: number;
+  excerpt: string;
+  summary: string;
+  uprightKeywords: string[];
+  reversedKeywords: string[];
+  symbols: {
+    title: string;
+    description: string;
+  }[];
+  meanings: {
+    general: string;
+    love: string;
+    career: string;
+    personalGrowth: string;
+    reversed: string;
+  };
+  reflectionQuestions: string[];
+  quiz: {
+    id: string;
+    question: string;
+    options: string[];
+    correctAnswer: number;
+    explanation: string;
+  }[];
+  image: string;
+  status: TarotLessonStatus;
+};
+
+export type TarotLessonProgressStatus =
+  | "not_started"
+  | "in_progress"
+  | "completed";
+
+export type TarotLessonProgress = {
+  lessonId: string;
+  status: TarotLessonProgressStatus;
+  completedAt?: string;
+  quizScore?: number;
+  favorite: boolean;
+  note?: string;
+};

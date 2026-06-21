@@ -47,7 +47,7 @@ export default function TarotLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className={`tarot-theme ${cormorant.variable} ${inter.variable} min-h-screen flex flex-col bg-tarot-background text-tarot-text font-inter antialiased`}>
+    <div className={`tarot-theme ${cormorant.variable} ${inter.variable} min-h-screen flex flex-col bg-[#050505] text-[#f5f5f5] font-inter antialiased`}>
       <TarotHeader />
       <main className="flex-1 flex flex-col">{children}</main>
       <TarotFooter />

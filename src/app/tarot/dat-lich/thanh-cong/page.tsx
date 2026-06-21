@@ -44,11 +44,11 @@ function SuccessContent() {
 
 export default function TarotBookingSuccessPage() {
   return (
-    <div className="py-16 md:py-24 bg-[#08070d] flex-1 flex items-center justify-center">
+    <div className="py-16 md:py-24 bg-[#050505] flex-1 flex items-center justify-center">
       <Container className="max-w-[700px]">
         <React.Suspense
           fallback={
-            <div className="text-center text-tarot-text-muted font-sans text-xs py-10">
+            <div className="text-center text-[#b3b3b3] font-sans text-xs py-10">
               Đang tải xác nhận đặt lịch...
             </div>
           }

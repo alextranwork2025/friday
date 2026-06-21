@@ -55,7 +55,7 @@ export function TarotMobileMenu({
             animate={{ y: 0 }}
             exit={{ y: "-100%" }}
             transition={{ type: "tween", duration: 0.35, ease: "easeInOut" }}
-            className="fixed top-20 left-0 right-0 z-45 bg-tarot-surface border-b border-tarot-border p-6 shadow-2xl flex flex-col gap-6 lg:hidden"
+            className="fixed top-20 left-0 right-0 z-45 bg-[#101010] border-b border-[#242424] p-6 shadow-2xl flex flex-col gap-6 lg:hidden"
           >
             {/* Nav List */}
             <nav className="flex flex-col gap-4">
@@ -75,8 +75,8 @@ export function TarotMobileMenu({
                       href={link.href}
                       onClick={onClose}
                       className={cn(
-                        "text-sm font-semibold tracking-widest uppercase block py-2.5 transition-colors border-b border-tarot-border/20",
-                        isActive ? "text-tarot-gold font-bold" : "text-tarot-text-muted"
+                        "text-sm font-semibold tracking-widest uppercase block py-2.5 transition-colors border-b border-[#242424]/20",
+                        isActive ? "text-[#f5f5f5] font-bold" : "text-[#b3b3b3]"
                       )}
                     >
                       {link.label}
@@ -94,8 +94,8 @@ export function TarotMobileMenu({
               className="mt-2"
             >
               <Link href="/tarot/dat-lich" onClick={onClose}>
-                <TarotButton variant="gold" fullWidth>
-                  Đặt Lịch Trải Bài
+                <TarotButton variant="primary" fullWidth>
+                  Đặt lịch
                 </TarotButton>
               </Link>
             </motion.div>

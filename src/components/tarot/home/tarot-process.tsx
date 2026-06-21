@@ -37,7 +37,7 @@ export function TarotProcess() {
   ];
 
   return (
-    <section className="py-20 md:py-28 bg-[#111018] relative border-b border-tarot-border">
+    <section className="py-20 md:py-28 bg-[#101010] relative border-b border-[#242424]">
       <Container>
         <SectionHeading
           eyebrow="Quy Trình Trải Bài"
@@ -49,7 +49,7 @@ export function TarotProcess() {
         {/* Timeline stepper wrapper */}
         <div className="relative">
           {/* Central dashed line (Desktop Only) */}
-          <div className="hidden lg:block absolute left-1/2 top-0 bottom-0 w-[1px] border-l border-dashed border-tarot-border/80 -translate-x-1/2 z-0"></div>
+          <div className="hidden lg:block absolute left-1/2 top-0 bottom-0 w-[1px] border-l border-dashed border-[#242424]/80 -translate-x-1/2 z-0"></div>
 
           <div className="space-y-12 lg:space-y-20 relative z-10">
             {steps.map((step, index) => {
@@ -64,13 +64,13 @@ export function TarotProcess() {
                   {/* Content Box */}
                   <div className="w-full lg:w-[45%]">
                     <Reveal delay={0.1} yOffset={15} className={`space-y-3 ${isEven ? "lg:text-left" : "lg:text-right"}`}>
-                      <span className="font-cormorant text-4xl sm:text-5xl font-extrabold text-tarot-gold opacity-50 block leading-none">
+                      <span className="font-cormorant text-4xl sm:text-5xl font-extrabold text-[#f5f5f5] opacity-50 block leading-none">
                         {step.num}
                       </span>
-                      <h3 className="font-cormorant text-xl sm:text-2xl text-tarot-text font-bold tracking-wide">
+                      <h3 className="font-cormorant text-xl sm:text-2xl text-[#f5f5f5] font-bold tracking-wide">
                         {step.title}
                       </h3>
-                      <p className={`text-xs sm:text-sm text-tarot-text-muted leading-relaxed font-sans font-light max-w-lg ${
+                      <p className={`text-xs sm:text-sm text-[#b3b3b3] leading-relaxed font-sans font-light max-w-lg ${
                         isEven ? "lg:mr-auto" : "lg:ml-auto"
                       }`}>
                         {step.desc}
@@ -79,7 +79,7 @@ export function TarotProcess() {
                   </div>
 
                   {/* Bullet point on line (Desktop Only) */}
-                  <div className="hidden lg:flex items-center justify-center w-10 h-10 rounded-full border border-tarot-gold bg-[#08070d] z-20 text-tarot-gold font-mono text-xs font-bold">
+                  <div className="hidden lg:flex items-center justify-center w-10 h-10 rounded-full border border-white bg-[#050505] z-20 text-[#f5f5f5] font-mono text-xs font-bold">
                     {step.num}
                   </div>
 

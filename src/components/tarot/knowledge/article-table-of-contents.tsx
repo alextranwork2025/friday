@@ -35,7 +35,7 @@ export function ArticleTableOfContents() {
       tocItems.push({ id, text });
     });
 
-    setItems(tocItems);
+    queueMicrotask(() => setItems(tocItems));
 
     // Setup intersection observer to track currently viewable section
     const observer = new IntersectionObserver(
@@ -57,7 +57,7 @@ export function ArticleTableOfContents() {
 
   return (
     <div className="space-y-4 sticky top-28 self-start">
-      <h4 className="text-xs font-bold uppercase tracking-[0.15em] text-tarot-gold font-sans border-b border-tarot-border/40 pb-2">
+      <h4 className="text-xs font-bold uppercase tracking-[0.15em] text-[#f5f5f5] font-sans border-b border-[#242424]/40 pb-2">
         Mục Lục
       </h4>
       <nav className="flex flex-col gap-2.5 font-sans text-xs">
@@ -75,8 +75,8 @@ export function ArticleTableOfContents() {
               }
             }}
             className={cn(
-              "text-tarot-text-muted hover:text-tarot-gold transition-colors font-light leading-relaxed block pl-1.5 border-l border-transparent",
-              activeId === item.id && "text-tarot-gold font-semibold border-tarot-gold"
+              "text-[#b3b3b3] hover:text-[#f5f5f5] transition-colors font-light leading-relaxed block pl-1.5 border-l border-transparent",
+              activeId === item.id && "text-[#f5f5f5] font-semibold border-white"
             )}
           >
             {item.text}

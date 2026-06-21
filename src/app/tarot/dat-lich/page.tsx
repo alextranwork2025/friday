@@ -9,11 +9,11 @@ export const metadata = {
 
 export default function TarotBookingPage() {
   return (
-    <div className="py-12 md:py-20 bg-[#08070d] flex-1 flex flex-col justify-center">
+    <div className="py-12 md:py-20 bg-[#050505] flex-1 flex flex-col justify-center">
       <Container className="max-w-[900px] w-full">
         <React.Suspense
           fallback={
-            <div className="text-center text-tarot-text-muted font-sans text-xs py-10">
+            <div className="text-center text-[#b3b3b3] font-sans text-xs py-10">
               Đang tải biểu mẫu đặt lịch...
             </div>
           }

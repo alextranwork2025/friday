@@ -9,7 +9,7 @@ import { Reveal } from "../shared/reveal";
 export function TarotTopics() {
   const topics = [
     {
-      icon: <Heart className="h-6 w-6 text-tarot-gold" />,
+      icon: <Heart className="h-6 w-6 text-[#f5f5f5]" />,
       title: "Tình cảm và Mối quan hệ",
       bulletPoints: [
         "Hiểu động lực cảm xúc giữa hai người",
@@ -18,7 +18,7 @@ export function TarotTopics() {
       ]
     },
     {
-      icon: <Briefcase className="h-6 w-6 text-tarot-primary" />,
+      icon: <Briefcase className="h-6 w-6 text-[#f5f5f5]" />,
       title: "Công việc và Định hướng",
       bulletPoints: [
         "Nhìn lại trạng thái nghề nghiệp hiện tại",
@@ -27,7 +27,7 @@ export function TarotTopics() {
       ]
     },
     {
-      icon: <User className="h-6 w-6 text-tarot-lavender" />,
+      icon: <User className="h-6 w-6 text-[#b3b3b3]" />,
       title: "Phát triển bản thân",
       bulletPoints: [
         "Nhận diện các khuôn mẫu hành vi lặp đi lặp lại",
@@ -36,7 +36,7 @@ export function TarotTopics() {
       ]
     },
     {
-      icon: <Sparkles className="h-6 w-6 text-tarot-gold" />,
+      icon: <Sparkles className="h-6 w-6 text-[#f5f5f5]" />,
       title: "Quyết định cá nhân",
       bulletPoints: [
         "So sánh các phương án lựa chọn khác nhau",
@@ -47,7 +47,7 @@ export function TarotTopics() {
   ];
 
   return (
-    <section className="py-20 md:py-28 bg-[#08070d] relative border-b border-tarot-border">
+    <section className="py-20 md:py-28 bg-[#050505] relative border-b border-[#242424]">
       <Container>
         <SectionHeading
           eyebrow="Các Chủ Đề Trải Bài"
@@ -61,32 +61,32 @@ export function TarotTopics() {
             <Reveal key={index} delay={index * 0.1} yOffset={25}>
               <TarotCard
                 hoverEffect
-                glow="purple"
-                className="h-full flex flex-col justify-between items-start border-tarot-border p-8 min-h-[300px]"
+                glow="line"
+                className="h-full flex flex-col justify-between items-start border-[#242424] p-8 min-h-[300px]"
               >
                 <div className="space-y-6 w-full">
                   <div className="flex items-center gap-4">
-                    <div className="p-3 bg-[#111018] border border-tarot-border rounded-none">
+                    <div className="p-3 bg-[#101010] border border-[#242424] rounded-none">
                       {item.icon}
                     </div>
-                    <h3 className="font-cormorant text-2xl text-tarot-text font-bold tracking-wide">
+                    <h3 className="font-cormorant text-2xl text-[#f5f5f5] font-bold tracking-wide">
                       {item.title}
                     </h3>
                   </div>
                   
-                  <ul className="space-y-3 font-sans text-xs sm:text-sm text-tarot-text-muted">
+                  <ul className="space-y-3 font-sans text-xs sm:text-sm text-[#b3b3b3]">
                     {item.bulletPoints.map((bullet, bulletIdx) => (
                       <li key={bulletIdx} className="flex gap-2.5 items-start font-light leading-relaxed">
-                        <span className="text-tarot-gold font-bold mt-0.5">•</span>
+                        <span className="text-[#f5f5f5] font-bold mt-0.5">•</span>
                         <span>{bullet}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="mt-8 pt-4 border-t border-tarot-border/40 w-full">
+                <div className="mt-8 pt-4 border-t border-[#242424]/40 w-full">
                   <Link href="/tarot/dich-vu">
-                    <TarotButton variant="ghost" className="text-xs px-0 py-2 hover:bg-transparent text-tarot-gold font-bold">
+                    <TarotButton variant="ghost" className="text-xs px-0 py-2 hover:bg-transparent text-[#f5f5f5] font-bold">
                       Xem dịch vụ phù hợp ➔
                     </TarotButton>
                   </Link>

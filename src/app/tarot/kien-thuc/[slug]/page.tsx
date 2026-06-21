@@ -47,13 +47,13 @@ export default async function TarotArticleDetailPage({ params }: TarotArticlePag
     .slice(0, 2);
 
   return (
-    <div className="py-12 md:py-20 bg-[#08070d] text-tarot-text">
+    <div className="py-12 md:py-20 bg-[#050505] text-[#f5f5f5]">
       <Container>
         {/* Breadcrumb / Back Navigation */}
         <div className="mb-8">
           <Link
             href="/tarot/kien-thuc"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-tarot-text-muted hover:text-tarot-gold transition-colors font-sans uppercase tracking-widest"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#b3b3b3] hover:text-[#f5f5f5] transition-colors font-sans uppercase tracking-widest"
           >
             <ChevronLeft className="h-4 w-4" />
             Trở lại thư viện kiến thức
@@ -68,32 +68,32 @@ export default async function TarotArticleDetailPage({ params }: TarotArticlePag
             
             {/* Header info */}
             <div className="space-y-4">
-              <span className="inline-block px-2.5 py-0.5 bg-[#111018] border border-tarot-border text-[9px] uppercase tracking-wider text-tarot-gold font-bold">
+              <span className="inline-block px-2.5 py-0.5 bg-[#101010] border border-[#242424] text-[9px] uppercase tracking-wider text-[#f5f5f5] font-bold">
                 {article.category}
               </span>
               
-              <h1 className="font-cormorant text-3xl sm:text-4xl md:text-5xl text-tarot-text font-bold leading-tight">
+              <h1 className="font-cormorant text-3xl sm:text-4xl md:text-5xl text-[#f5f5f5] font-bold leading-tight">
                 {article.title}
               </h1>
 
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[10px] sm:text-xs text-tarot-text-muted font-sans font-light uppercase border-b border-tarot-border/40 pb-4">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[10px] sm:text-xs text-[#b3b3b3] font-sans font-light uppercase border-b border-[#242424]/40 pb-4">
                 <span className="flex items-center gap-1.5">
-                  <Calendar className="h-4.5 w-4.5 text-tarot-gold" />
+                  <Calendar className="h-4.5 w-4.5 text-[#f5f5f5]" />
                   {article.publishedAt}
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <Clock className="h-4.5 w-4.5 text-tarot-gold" />
+                  <Clock className="h-4.5 w-4.5 text-[#f5f5f5]" />
                   {article.readingTime} Phút đọc
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <User className="h-4.5 w-4.5 text-tarot-gold" />
+                  <User className="h-4.5 w-4.5 text-[#f5f5f5]" />
                   Tarot Reader
                 </span>
               </div>
             </div>
 
             {/* Cover image */}
-            <div className="w-full aspect-[16/9] bg-tarot-surface border border-tarot-border overflow-hidden">
+            <div className="w-full aspect-[16/9] bg-[#101010] border border-[#242424] overflow-hidden">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={article.coverImage}
@@ -109,11 +109,11 @@ export default async function TarotArticleDetailPage({ params }: TarotArticlePag
             />
 
             {/* In-article CTA Callout Banner */}
-            <div className="border border-tarot-border bg-tarot-surface p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 mt-12 rounded-none">
+            <div className="border border-[#242424] bg-[#101010] p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 mt-12 rounded-none">
               <div className="space-y-1.5 text-center sm:text-left">
-                <span className="text-[10px] tracking-widest uppercase font-bold text-tarot-gold font-sans block">Phiên trải bài phản tư</span>
-                <h4 className="font-cormorant text-xl text-tarot-text font-semibold">Cần gỡ bỏ những băn khoăn cụ thể?</h4>
-                <p className="text-xs text-tarot-text-muted leading-relaxed font-sans font-light">Đặt lịch phiên trải bài riêng tư để bóc tách vấn đề sâu sắc cùng Reader.</p>
+                <span className="text-[10px] tracking-widest uppercase font-bold text-[#f5f5f5] font-sans block">Phiên trải bài phản tư</span>
+                <h4 className="font-cormorant text-xl text-[#f5f5f5] font-semibold">Cần gỡ bỏ những băn khoăn cụ thể?</h4>
+                <p className="text-xs text-[#b3b3b3] leading-relaxed font-sans font-light">Đặt lịch phiên trải bài riêng tư để bóc tách vấn đề sâu sắc cùng Reader.</p>
               </div>
               <Link href="/tarot/dat-lich">
                 <TarotButton variant="primary" className="text-xs py-2.5 whitespace-nowrap">
@@ -125,7 +125,7 @@ export default async function TarotArticleDetailPage({ params }: TarotArticlePag
           </div>
 
           {/* Right Column: Sticky Table of Contents (Desktop Only) */}
-          <div className="hidden lg:block lg:col-span-4 pl-4 border-l border-tarot-border/40">
+          <div className="hidden lg:block lg:col-span-4 pl-4 border-l border-[#242424]/40">
             <ArticleTableOfContents />
           </div>
 
@@ -133,31 +133,31 @@ export default async function TarotArticleDetailPage({ params }: TarotArticlePag
 
         {/* Related Articles Footer */}
         {related.length > 0 && (
-          <div className="border-t border-tarot-border/60 mt-16 pt-12 space-y-6">
-            <h3 className="font-cormorant text-2xl text-tarot-text font-bold">
+          <div className="border-t border-[#242424]/60 mt-16 pt-12 space-y-6">
+            <h3 className="font-cormorant text-2xl text-[#f5f5f5] font-bold">
               Bài viết liên quan
             </h3>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {related.map((art) => (
                 <div key={art.id} className="group">
-                  <TarotCard hoverEffect glow="purple" className="flex flex-col justify-between items-stretch border-tarot-border p-5 rounded-none">
+                  <TarotCard hoverEffect glow="line" className="flex flex-col justify-between items-stretch border-[#242424] p-5 rounded-none">
                     <div className="space-y-4">
-                      <div className="flex justify-between items-center text-[9px] font-sans font-bold tracking-widest text-tarot-text-muted uppercase">
+                      <div className="flex justify-between items-center text-[9px] font-sans font-bold tracking-widest text-[#b3b3b3] uppercase">
                         <span>{art.category}</span>
                         <span>{art.readingTime} Phút đọc</span>
                       </div>
-                      <h4 className="font-cormorant text-xl text-tarot-text font-bold leading-snug group-hover:text-tarot-gold transition-colors">
+                      <h4 className="font-cormorant text-xl text-[#f5f5f5] font-bold leading-snug group-hover:text-[#f5f5f5] transition-colors">
                         {art.title}
                       </h4>
-                      <p className="text-xs text-tarot-text-muted font-sans font-light leading-relaxed">
+                      <p className="text-xs text-[#b3b3b3] font-sans font-light leading-relaxed">
                         {art.excerpt}
                       </p>
                     </div>
-                    <div className="mt-6 pt-4 border-t border-tarot-border/40">
+                    <div className="mt-6 pt-4 border-t border-[#242424]/40">
                       <Link
                         href={`/tarot/kien-thuc/${art.slug}`}
-                        className="inline-flex items-center gap-1.5 text-xs text-tarot-gold font-bold uppercase tracking-wider hover:text-tarot-text transition-colors"
+                        className="inline-flex items-center gap-1.5 text-xs text-[#f5f5f5] font-bold uppercase tracking-wider hover:text-[#f5f5f5] transition-colors"
                       >
                         Đọc tiếp <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
                       </Link>

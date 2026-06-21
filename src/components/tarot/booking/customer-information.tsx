@@ -19,85 +19,85 @@ export function CustomerInformation({
   return (
     <div className="space-y-6">
       <div className="text-center sm:text-left space-y-2">
-        <h2 className="font-cormorant text-2xl sm:text-3xl text-tarot-text font-bold tracking-wide">
+        <h2 className="font-cormorant text-2xl sm:text-3xl text-[#f5f5f5] font-bold tracking-wide">
           Bước 3: Nhập thông tin đặt lịch
         </h2>
-        <p className="text-xs sm:text-sm text-tarot-text-muted leading-relaxed font-sans font-light">
+        <p className="text-xs sm:text-sm text-[#b3b3b3] leading-relaxed font-sans font-light">
           Vui lòng điền đầy đủ các thông tin bên dưới để hoàn tất việc kết nối.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-tarot-text">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-[#f5f5f5]">
         {/* Full Name */}
         <div className="space-y-1.5">
           <label htmlFor="fullName" className="text-xs font-semibold tracking-wider uppercase font-sans">
-            Họ và tên <span className="text-tarot-error">*</span>
+            Họ và tên <span className="text-[#f5f5f5]">*</span>
           </label>
           <input
             id="fullName"
             type="text"
             placeholder="Nguyen Van A"
             className={cn(
-              "w-full bg-[#111018] border border-tarot-border p-3 text-sm focus:outline-none focus:border-tarot-primary font-sans rounded-none",
-              errors.fullName && "border-tarot-error focus:border-tarot-error"
+              "w-full bg-[#101010] border border-[#242424] p-3 text-sm focus:outline-none focus:border-white font-sans rounded-none",
+              errors.fullName && "border-white focus:border-white"
             )}
             {...register("fullName")}
           />
           {errors.fullName && (
-            <p className="text-[11px] text-tarot-error font-sans font-medium">{errors.fullName.message}</p>
+            <p className="text-[11px] text-[#f5f5f5] font-sans font-medium">{errors.fullName.message}</p>
           )}
         </div>
 
         {/* Email */}
         <div className="space-y-1.5">
           <label htmlFor="email" className="text-xs font-semibold tracking-wider uppercase font-sans">
-            Email <span className="text-tarot-error">*</span>
+            Email <span className="text-[#f5f5f5]">*</span>
           </label>
           <input
             id="email"
             type="email"
             placeholder="example@gmail.com"
             className={cn(
-              "w-full bg-[#111018] border border-tarot-border p-3 text-sm focus:outline-none focus:border-tarot-primary font-sans rounded-none",
-              errors.email && "border-tarot-error focus:border-tarot-error"
+              "w-full bg-[#101010] border border-[#242424] p-3 text-sm focus:outline-none focus:border-white font-sans rounded-none",
+              errors.email && "border-white focus:border-white"
             )}
             {...register("email")}
           />
           {errors.email && (
-            <p className="text-[11px] text-tarot-error font-sans font-medium">{errors.email.message}</p>
+            <p className="text-[11px] text-[#f5f5f5] font-sans font-medium">{errors.email.message}</p>
           )}
         </div>
 
         {/* Phone */}
         <div className="space-y-1.5">
           <label htmlFor="phone" className="text-xs font-semibold tracking-wider uppercase font-sans">
-            Số điện thoại <span className="text-tarot-error">*</span>
+            Số điện thoại <span className="text-[#f5f5f5]">*</span>
           </label>
           <input
             id="phone"
             type="tel"
             placeholder="0912345678"
             className={cn(
-              "w-full bg-[#111018] border border-tarot-border p-3 text-sm focus:outline-none focus:border-tarot-primary font-sans rounded-none",
-              errors.phone && "border-tarot-error focus:border-tarot-error"
+              "w-full bg-[#101010] border border-[#242424] p-3 text-sm focus:outline-none focus:border-white font-sans rounded-none",
+              errors.phone && "border-white focus:border-white"
             )}
             {...register("phone")}
           />
           {errors.phone && (
-            <p className="text-[11px] text-tarot-error font-sans font-medium">{errors.phone.message}</p>
+            <p className="text-[11px] text-[#f5f5f5] font-sans font-medium">{errors.phone.message}</p>
           )}
         </div>
 
         {/* Session Type */}
         <div className="space-y-1.5">
           <label htmlFor="sessionType" className="text-xs font-semibold tracking-wider uppercase font-sans">
-            Hình thức trải bài <span className="text-tarot-error">*</span>
+            Hình thức trải bài <span className="text-[#f5f5f5]">*</span>
           </label>
           <select
             id="sessionType"
             className={cn(
-              "w-full bg-[#111018] border border-tarot-border p-3 text-sm focus:outline-none focus:border-tarot-primary font-sans rounded-none text-tarot-text",
-              errors.sessionType && "border-tarot-error focus:border-tarot-error"
+              "w-full bg-[#101010] border border-[#242424] p-3 text-sm focus:outline-none focus:border-white font-sans rounded-none text-[#f5f5f5]",
+              errors.sessionType && "border-white focus:border-white"
             )}
             {...register("sessionType")}
           >
@@ -105,20 +105,20 @@ export function CustomerInformation({
             <option value="offline">Trực tiếp (Tại quán Cafe - Hà Nội)</option>
           </select>
           {errors.sessionType && (
-            <p className="text-[11px] text-tarot-error font-sans font-medium">{errors.sessionType.message}</p>
+            <p className="text-[11px] text-[#f5f5f5] font-sans font-medium">{errors.sessionType.message}</p>
           )}
         </div>
 
         {/* Topic */}
         <div className="space-y-1.5 md:col-span-2">
           <label htmlFor="topic" className="text-xs font-semibold tracking-wider uppercase font-sans">
-            Chủ đề băn khoăn chính <span className="text-tarot-error">*</span>
+            Chủ đề băn khoăn chính <span className="text-[#f5f5f5]">*</span>
           </label>
           <select
             id="topic"
             className={cn(
-              "w-full bg-[#111018] border border-tarot-border p-3 text-sm focus:outline-none focus:border-tarot-primary font-sans rounded-none text-tarot-text",
-              errors.topic && "border-tarot-error focus:border-tarot-error"
+              "w-full bg-[#101010] border border-[#242424] p-3 text-sm focus:outline-none focus:border-white font-sans rounded-none text-[#f5f5f5]",
+              errors.topic && "border-white focus:border-white"
             )}
             {...register("topic")}
           >
@@ -130,7 +130,7 @@ export function CustomerInformation({
             <option value="Khác">Chủ đề khác...</option>
           </select>
           {errors.topic && (
-            <p className="text-[11px] text-tarot-error font-sans font-medium">{errors.topic.message}</p>
+            <p className="text-[11px] text-[#f5f5f5] font-sans font-medium">{errors.topic.message}</p>
           )}
         </div>
 
@@ -143,7 +143,7 @@ export function CustomerInformation({
             id="initialQuestion"
             rows={3}
             placeholder="Bạn có băn khoăn gì cụ thể, câu chuyện sơ lược thế nào? (Không bắt buộc kể hết toàn bộ câu chuyện)"
-            className="w-full bg-[#111018] border border-tarot-border p-3 text-sm focus:outline-none focus:border-tarot-primary font-sans rounded-none"
+            className="w-full bg-[#101010] border border-[#242424] p-3 text-sm focus:outline-none focus:border-white font-sans rounded-none"
             {...register("initialQuestion")}
           />
         </div>
@@ -157,14 +157,14 @@ export function CustomerInformation({
             id="note"
             rows={2}
             placeholder="Ghi chú về thời gian mong muốn khác, hoặc yêu cầu đặc biệt (Không bắt buộc)"
-            className="w-full bg-[#111018] border border-tarot-border p-3 text-sm focus:outline-none focus:border-tarot-primary font-sans rounded-none"
+            className="w-full bg-[#101010] border border-[#242424] p-3 text-sm focus:outline-none focus:border-white font-sans rounded-none"
             {...register("note")}
           />
         </div>
       </div>
 
       {/* Buttons */}
-      <div className="flex justify-between pt-4 border-t border-tarot-border/40">
+      <div className="flex justify-between pt-4 border-t border-[#242424]/40">
         <TarotButton type="button" variant="secondary" onClick={onBack}>
           Quay lại
         </TarotButton>

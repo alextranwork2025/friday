@@ -14,7 +14,7 @@ export function BookingStepper({ currentStep }: BookingStepperProps) {
   ];
 
   return (
-    <div className="w-full py-4 border-b border-tarot-border/60 bg-tarot-surface mb-8">
+    <div className="w-full py-4 border-b border-[#242424]/60 bg-[#101010] mb-8">
       <div className="max-w-[720px] mx-auto px-4 flex items-center justify-between">
         {steps.map((step, index) => {
           const isCompleted = currentStep > step.num;
@@ -28,10 +28,10 @@ export function BookingStepper({ currentStep }: BookingStepperProps) {
                   className={cn(
                     "h-8 w-8 rounded-full border flex items-center justify-center text-xs font-bold font-sans transition-all duration-300",
                     isCompleted
-                      ? "bg-tarot-gold border-tarot-gold text-tarot-background"
+                      ? "bg-white border-white text-black"
                       : isActive
-                      ? "bg-tarot-primary border-tarot-primary text-tarot-background shadow-[0_0_10px_rgba(155,123,255,0.4)]"
-                      : "bg-[#08070d] border-tarot-border text-tarot-text-muted"
+                      ? "bg-white border-white text-black "
+                      : "bg-[#050505] border-[#242424] text-[#b3b3b3]"
                   )}
                 >
                   {isCompleted ? <Check className="h-4.5 w-4.5 stroke-[3]" /> : step.num}
@@ -40,7 +40,7 @@ export function BookingStepper({ currentStep }: BookingStepperProps) {
                 <span
                   className={cn(
                     "text-[10px] sm:text-xs font-semibold tracking-wider uppercase hidden sm:inline-block",
-                    isActive ? "text-tarot-text font-bold" : "text-tarot-text-muted font-light"
+                    isActive ? "text-[#f5f5f5] font-bold" : "text-[#b3b3b3] font-light"
                   )}
                 >
                   {step.label}
@@ -49,10 +49,10 @@ export function BookingStepper({ currentStep }: BookingStepperProps) {
 
               {/* Progress Line */}
               {index < steps.length - 1 && (
-                <div className="flex-1 mx-4 h-[1px] bg-tarot-border hidden sm:block relative overflow-hidden">
+                <div className="flex-1 mx-4 h-[1px] bg-[#242424] hidden sm:block relative overflow-hidden">
                   <div
                     className={cn(
-                      "absolute inset-0 bg-tarot-gold transition-transform duration-500 origin-left scale-x-0",
+                      "absolute inset-0 bg-white transition-transform duration-500 origin-left scale-x-0",
                       isCompleted && "scale-x-100"
                     )}
                   />

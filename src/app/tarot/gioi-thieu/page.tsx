@@ -27,7 +27,7 @@ export default function TarotAboutPage() {
   ];
 
   return (
-    <div className="py-12 md:py-20 space-y-16 sm:space-y-24 bg-[#08070d]">
+    <div className="py-12 md:py-20 space-y-16 sm:space-y-24 bg-[#050505]">
       {/* 1. Hero / Intro */}
       <Container className="max-w-[900px]">
         <SectionHeading
@@ -37,7 +37,7 @@ export default function TarotAboutPage() {
           align="center"
         />
 
-        <Reveal delay={0.2} className="space-y-6 text-tarot-text-muted leading-relaxed font-sans font-light text-sm sm:text-base">
+        <Reveal delay={0.2} className="space-y-6 text-[#b3b3b3] leading-relaxed font-sans font-light text-sm sm:text-base">
           <p>
             Chào bạn, tôi là người sáng lập và thực hành Tarot tại <strong>Friday Tarot</strong>. Với niềm đam mê đối với biểu tượng học (Symbolism) và các học thuyết tâm lý học hành vi, tôi hướng tới việc gỡ bỏ các định kiến mê tín xung quanh bộ bài Tarot, định vị nó như một công cụ hỗ trợ tư duy hữu hiệu.
           </p>
@@ -48,14 +48,14 @@ export default function TarotAboutPage() {
       </Container>
 
       {/* 2. Journey & Lineage */}
-      <section className="py-16 bg-[#111018] border-y border-tarot-border">
+      <section className="py-16 bg-[#101010] border-y border-[#242424]">
         <Container className="max-w-[1000px]">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <Reveal delay={0.1} className="space-y-4">
-              <h3 className="font-cormorant text-2xl sm:text-3xl text-tarot-text font-bold">
+              <h3 className="font-cormorant text-2xl sm:text-3xl text-[#f5f5f5] font-bold">
                 Hành trình nghiên cứu
               </h3>
-              <div className="space-y-4 text-xs sm:text-sm text-tarot-text-muted font-sans font-light leading-relaxed">
+              <div className="space-y-4 text-xs sm:text-sm text-[#b3b3b3] font-sans font-light leading-relaxed">
                 <p>
                   Tôi bắt đầu tiếp cận Tarot từ năm 2018. Thay vì học vẹt ý nghĩa lá bài, tôi chọn con đường nghiên cứu nguồn gốc lịch sử của bộ Rider-Waite-Smith thế kỷ 20, tìm hiểu bối cảnh lịch sử của Golden Dawn và hệ thống triết học Hermeticism.
                 </p>
@@ -67,22 +67,22 @@ export default function TarotAboutPage() {
 
             {/* Dynamic system check cards */}
             <Reveal delay={0.2} className="space-y-4">
-              <h3 className="font-cormorant text-2xl sm:text-3xl text-tarot-text font-bold">
+              <h3 className="font-cormorant text-2xl sm:text-3xl text-[#f5f5f5] font-bold">
                 Hệ thống & Phương pháp sử dụng
               </h3>
               <div className="space-y-4">
-                <div className="p-4 border border-tarot-border bg-tarot-card flex gap-3">
-                  <Compass className="h-5 w-5 text-tarot-gold flex-shrink-0 mt-0.5" />
+                <div className="p-4 border border-[#242424] bg-[#0d0d0d] flex gap-3">
+                  <Compass className="h-5 w-5 text-[#f5f5f5] flex-shrink-0 mt-0.5" />
                   <div className="space-y-1 font-sans text-xs">
-                    <span className="font-semibold text-tarot-text block">Bộ bài tiêu chuẩn Rider-Waite-Smith</span>
-                    <p className="text-tarot-text-muted font-light leading-relaxed">Hệ thống biểu tượng trực quan, chuẩn mực nhất cho việc thực hành phân tích nguyên mẫu tâm lý học.</p>
+                    <span className="font-semibold text-[#f5f5f5] block">Bộ bài tiêu chuẩn Rider-Waite-Smith</span>
+                    <p className="text-[#b3b3b3] font-light leading-relaxed">Hệ thống biểu tượng trực quan, chuẩn mực nhất cho việc thực hành phân tích nguyên mẫu tâm lý học.</p>
                   </div>
                 </div>
-                <div className="p-4 border border-tarot-border bg-tarot-card flex gap-3">
-                  <FileText className="h-5 w-5 text-tarot-primary flex-shrink-0 mt-0.5" />
+                <div className="p-4 border border-[#242424] bg-[#0d0d0d] flex gap-3">
+                  <FileText className="h-5 w-5 text-[#f5f5f5] flex-shrink-0 mt-0.5" />
                   <div className="space-y-1 font-sans text-xs">
-                    <span className="font-semibold text-tarot-text block">Trải bài Tự thiết kế (Custom Spreads)</span>
-                    <p className="text-tarot-text-muted font-light leading-relaxed">Chúng tôi không ép buộc khách hàng vào các trải bài có sẵn mà luôn tinh chỉnh sơ đồ trải bài tương ứng với bối cảnh câu chuyện.</p>
+                    <span className="font-semibold text-[#f5f5f5] block">Trải bài Tự thiết kế (Custom Spreads)</span>
+                    <p className="text-[#b3b3b3] font-light leading-relaxed">Chúng tôi không ép buộc khách hàng vào các trải bài có sẵn mà luôn tinh chỉnh sơ đồ trải bài tương ứng với bối cảnh câu chuyện.</p>
                   </div>
                 </div>
               </div>
@@ -95,10 +95,10 @@ export default function TarotAboutPage() {
       <Container className="max-w-[1000px]">
         <div className="space-y-8">
           <div className="text-center md:text-left space-y-2">
-            <h3 className="font-cormorant text-2xl sm:text-3xl text-tarot-text font-bold">
+            <h3 className="font-cormorant text-2xl sm:text-3xl text-[#f5f5f5] font-bold">
               Tài liệu & Sách tham khảo chính
             </h3>
-            <p className="text-xs sm:text-sm text-tarot-text-muted font-sans font-light">
+            <p className="text-xs sm:text-sm text-[#b3b3b3] font-sans font-light">
               Chúng tôi luôn minh bạch về cơ sở lý thuyết để khách hàng hiểu rõ nguồn gốc kiến thức.
             </p>
           </div>
@@ -106,16 +106,16 @@ export default function TarotAboutPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {books.map((book, idx) => (
               <Reveal key={idx} delay={idx * 0.08}>
-                <TarotCard hoverEffect glow="purple" className="h-full p-6 flex gap-4">
-                  <Book className="h-6 w-6 text-tarot-gold flex-shrink-0 mt-0.5" />
+                <TarotCard hoverEffect glow="line" className="h-full p-6 flex gap-4">
+                  <Book className="h-6 w-6 text-[#f5f5f5] flex-shrink-0 mt-0.5" />
                   <div className="space-y-1.5 font-sans">
-                    <h4 className="font-semibold text-tarot-text text-sm sm:text-base leading-tight">
+                    <h4 className="font-semibold text-[#f5f5f5] text-sm sm:text-base leading-tight">
                       {book.title}
                     </h4>
-                    <span className="text-[10px] text-tarot-primary font-bold uppercase tracking-wider block">
+                    <span className="text-[10px] text-[#f5f5f5] font-bold uppercase tracking-wider block">
                       Tác giả: {book.author}
                     </span>
-                    <p className="text-xs text-tarot-text-muted leading-relaxed font-light">
+                    <p className="text-xs text-[#b3b3b3] leading-relaxed font-light">
                       {book.desc}
                     </p>
                   </div>
@@ -127,15 +127,15 @@ export default function TarotAboutPage() {
       </Container>
 
       {/* 4. Code of Ethics */}
-      <section className="py-16 bg-[#111018] border-y border-tarot-border">
+      <section className="py-16 bg-[#101010] border-y border-[#242424]">
         <Container className="max-w-[800px]">
           <div className="space-y-8">
             <div className="text-center space-y-2">
-              <Award className="h-10 w-10 text-tarot-gold mx-auto animate-pulse" />
-              <h3 className="font-cormorant text-2xl sm:text-3xl text-tarot-text font-bold">
+              <Award className="h-10 w-10 text-[#f5f5f5] mx-auto " />
+              <h3 className="font-cormorant text-2xl sm:text-3xl text-[#f5f5f5] font-bold">
                 Bộ nguyên tắc đạo đức hành nghề
               </h3>
-              <p className="text-xs sm:text-sm text-tarot-text-muted font-sans font-light max-w-md mx-auto">
+              <p className="text-xs sm:text-sm text-[#b3b3b3] font-sans font-light max-w-md mx-auto">
                 Cam kết duy trì chuẩn mực cao nhất để bảo vệ quyền lợi và sự an toàn tâm lý của bạn.
               </p>
             </div>
@@ -143,15 +143,15 @@ export default function TarotAboutPage() {
             <div className="space-y-4">
               {ethics.map((item, idx) => (
                 <Reveal key={idx} delay={idx * 0.05}>
-                  <div className="p-5 bg-tarot-card border border-tarot-border font-sans text-xs sm:text-sm flex gap-4">
-                    <span className="font-cormorant text-lg sm:text-xl font-bold text-tarot-gold">
+                  <div className="p-5 bg-[#0d0d0d] border border-[#242424] font-sans text-xs sm:text-sm flex gap-4">
+                    <span className="font-cormorant text-lg sm:text-xl font-bold text-[#f5f5f5]">
                       0{idx + 1}
                     </span>
                     <div className="space-y-1">
-                      <span className="font-bold text-tarot-text uppercase tracking-wider block">
+                      <span className="font-bold text-[#f5f5f5] uppercase tracking-wider block">
                         {item.title}
                       </span>
-                      <p className="text-tarot-text-muted font-light leading-relaxed">
+                      <p className="text-[#b3b3b3] font-light leading-relaxed">
                         {item.desc}
                       </p>
                     </div>
@@ -165,16 +165,16 @@ export default function TarotAboutPage() {
 
       {/* 5. Booking CTA */}
       <Container className="max-w-[800px]">
-        <div className="border border-tarot-border bg-tarot-card p-8 md:p-12 flex flex-col items-center text-center gap-5">
-          <Calendar className="h-8 w-8 text-tarot-gold" />
-          <h3 className="font-cormorant text-2xl sm:text-3xl text-tarot-text font-bold">
+        <div className="border border-[#242424] bg-[#0d0d0d] p-8 md:p-12 flex flex-col items-center text-center gap-5">
+          <Calendar className="h-8 w-8 text-[#f5f5f5]" />
+          <h3 className="font-cormorant text-2xl sm:text-3xl text-[#f5f5f5] font-bold">
             Trải nghiệm một phiên đọc có phương pháp
           </h3>
-          <p className="text-xs sm:text-sm text-tarot-text-muted font-sans font-light leading-relaxed max-w-md">
+          <p className="text-xs sm:text-sm text-[#b3b3b3] font-sans font-light leading-relaxed max-w-md">
             Hãy bắt đầu bằng một chủ đề bạn đang muốn phản tư. Đặt lịch hẹn trực tuyến ngay hôm nay để nhận được một góc nhìn khách quan, khoa học.
           </p>
           <Link href="/tarot/dat-lich">
-            <TarotButton variant="gold" className="px-6 py-3">
+            <TarotButton variant="primary" className="px-6 py-3">
               Đặt lịch ngay hôm nay
             </TarotButton>
           </Link>

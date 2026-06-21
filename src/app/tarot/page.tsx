@@ -1,14 +1,13 @@
 import { TarotHero } from "@/components/tarot/home/tarot-hero";
-import { TarotPhilosophy } from "@/components/tarot/home/tarot-philosophy";
-import { TarotAcademic } from "@/components/tarot/home/tarot-academic";
+import { CourseIntroduction } from "@/components/tarot/home/course-introduction";
+import { CourseGroups } from "@/components/tarot/home/course-groups";
+import { FeaturedLessons } from "@/components/tarot/home/featured-lessons";
+import { LearningProcess } from "@/components/tarot/home/learning-process";
 import { TarotReaderIntro } from "@/components/tarot/home/tarot-reader-intro";
-import { TarotTopics } from "@/components/tarot/home/tarot-topics";
-import { TarotProcess } from "@/components/tarot/home/tarot-process";
 import { TarotServices } from "@/components/tarot/home/tarot-services";
 import { TarotFeaturedArticles } from "@/components/tarot/home/tarot-featured-articles";
-import { TarotTestimonials } from "@/components/tarot/home/tarot-testimonials";
 import { TarotFaq } from "@/components/tarot/home/tarot-faq";
-import { TarotBookingCta } from "@/components/tarot/home/tarot-booking-cta";
+import { TarotFinalCta } from "@/components/tarot/home/tarot-final-cta";
 
 export default function TarotPage() {
   return (
@@ -16,35 +15,23 @@ export default function TarotPage() {
       {/* Section 1: Hero */}
       <TarotHero />
 
-      {/* Section 2: Philosophy */}
-      <TarotPhilosophy />
+      <CourseIntroduction />
 
-      {/* Section 3: Academic */}
-      <TarotAcademic />
+      <CourseGroups />
 
-      {/* Section 4: Reader Intro */}
+      <FeaturedLessons />
+
+      <LearningProcess />
+
       <TarotReaderIntro />
 
-      {/* Section 5: Topics */}
-      <TarotTopics />
-
-      {/* Section 6: Process */}
-      <TarotProcess />
-
-      {/* Section 7: Services */}
       <TarotServices />
 
-      {/* Section 8: Featured Articles */}
       <TarotFeaturedArticles />
 
-      {/* Section 9: Testimonials */}
-      <TarotTestimonials />
-
-      {/* Section 10: FAQ */}
       <TarotFaq />
 
-      {/* Section 11: Booking CTA */}
-      <TarotBookingCta />
+      <TarotFinalCta />
     </div>
   );
 }

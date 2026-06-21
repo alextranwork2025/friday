@@ -10,7 +10,7 @@ export const metadata = {
 
 export default function TarotPolicyPage() {
   return (
-    <div className="py-12 md:py-20 bg-[#08070d] text-tarot-text">
+    <div className="py-12 md:py-20 bg-[#050505] text-[#f5f5f5]">
       <Container className="max-w-[900px]">
         <SectionHeading
           eyebrow="Pháp lý & Đạo đức"
@@ -19,14 +19,14 @@ export default function TarotPolicyPage() {
           align="center"
         />
 
-        <div className="space-y-12 font-sans text-xs sm:text-sm text-tarot-text-muted leading-relaxed font-light">
+        <div className="space-y-12 font-sans text-xs sm:text-sm text-[#b3b3b3] leading-relaxed font-light">
           
           {/* Summary Box */}
           <Disclaimer variant="info" className="p-5" />
 
           {/* Section 1: Ethical & Medical Exclusions */}
-          <section id="dao-duc" className="space-y-4 border-t border-tarot-border pt-8">
-            <div className="flex gap-2 items-center text-tarot-gold">
+          <section id="dao-duc" className="space-y-4 border-t border-[#242424] pt-8">
+            <div className="flex gap-2 items-center text-[#f5f5f5]">
               <ShieldAlert className="h-5 w-5" />
               <h3 className="font-cormorant text-xl sm:text-2xl font-bold uppercase tracking-wider">
                 1. Ranh giới thực hành & Miễn trừ trách nhiệm
@@ -54,8 +54,8 @@ export default function TarotPolicyPage() {
           </section>
 
           {/* Section 2: Privacy Policy */}
-          <section id="bao-mat" className="space-y-4 border-t border-tarot-border pt-8">
-            <div className="flex gap-2 items-center text-tarot-gold">
+          <section id="bao-mat" className="space-y-4 border-t border-[#242424] pt-8">
+            <div className="flex gap-2 items-center text-[#f5f5f5]">
               <Award className="h-5 w-5" />
               <h3 className="font-cormorant text-xl sm:text-2xl font-bold uppercase tracking-wider">
                 2. Chính sách bảo mật thông tin
@@ -77,8 +77,8 @@ export default function TarotPolicyPage() {
           </section>
 
           {/* Section 3: Booking & Cancellation Policy */}
-          <section id="dat-lich" className="space-y-4 border-t border-tarot-border pt-8">
-            <div className="flex gap-2 items-center text-tarot-gold">
+          <section id="dat-lich" className="space-y-4 border-t border-[#242424] pt-8">
+            <div className="flex gap-2 items-center text-[#f5f5f5]">
               <CreditCard className="h-5 w-5" />
               <h3 className="font-cormorant text-xl sm:text-2xl font-bold uppercase tracking-wider">
                 3. Chính sách thanh toán, hủy & đổi lịch
@@ -103,8 +103,8 @@ export default function TarotPolicyPage() {
           </section>
 
           {/* Section 4: General Disclaimer */}
-          <div className="p-4 border border-tarot-border/60 bg-[#111018] rounded-none flex gap-3 text-tarot-text-muted mt-8">
-            <AlertCircle className="h-5 w-5 flex-shrink-0 text-tarot-gold" />
+          <div className="p-4 border border-[#242424]/60 bg-[#101010] rounded-none flex gap-3 text-[#b3b3b3] mt-8">
+            <AlertCircle className="h-5 w-5 flex-shrink-0 text-[#f5f5f5]" />
             <p className="text-[11px] leading-relaxed">
               Việc bạn click nút xác nhận đặt lịch trải bài đồng nghĩa với việc bạn xác nhận đã đọc, hiểu rõ và đồng ý tuân thủ toàn bộ các chính sách và nguyên tắc đạo đức hoạt động nêu trên của Friday Tarot.
             </p>

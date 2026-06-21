@@ -12,14 +12,14 @@ export function Disclaimer({ className, variant = "info" }: DisclaimerProps) {
       className={cn(
         "p-4 border text-xs leading-relaxed flex gap-3",
         variant === "info"
-          ? "bg-[#111018] border-tarot-border text-tarot-text-muted"
-          : "bg-tarot-error/5 border-tarot-error/20 text-tarot-error",
+          ? "bg-[#101010] border-[#242424] text-[#b3b3b3]"
+          : "bg-white/6 border-white/20 text-[#f5f5f5]",
         className
       )}
     >
-      <ShieldAlert className="h-5 w-5 flex-shrink-0 text-tarot-gold" />
+      <ShieldAlert className="h-5 w-5 flex-shrink-0 text-[#f5f5f5]" />
       <div className="space-y-1">
-        <span className="font-bold text-tarot-gold uppercase tracking-wider">
+        <span className="font-bold text-[#f5f5f5] uppercase tracking-wider">
           Lưu ý quan trọng & Miễn trừ trách nhiệm
         </span>
         <p className="font-sans text-[11px]">
