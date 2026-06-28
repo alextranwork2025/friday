@@ -2,25 +2,69 @@
 
 import Link from "next/link";
 import * as React from "react";
-import { 
-  ArrowRight, 
-  ArrowUpRight, 
-  Check, 
-  FileText, 
-  Layers, 
-  Compass, 
-  Database, 
-  Activity, 
-  CheckCircle2, 
-  Workflow, 
-  FileSpreadsheet, 
-  BookOpen, 
+import { siteConfig } from "@/config/site";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  FileText,
+  Layers,
+  Compass,
+  Database,
+  Activity,
+  CheckCircle2,
+  Workflow,
+  FileSpreadsheet,
+  BookOpen,
   MessageSquare,
   Search,
   Award
 } from "lucide-react";
 
 // --- Sub-components for custom B&W SVGs and Mockups ---
+
+function FacebookIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M14.5 8.5V6.75c0-.86.45-1.25 1.35-1.25h1.65V2.75A22.8 22.8 0 0 0 15.1 2.62c-2.38 0-4 1.45-4 4.07V8.5H8.5v3.1h2.6V21h3.2v-9.4h2.65l.42-3.1H14.5Z" />
+    </svg>
+  );
+}
+
+function InstagramIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
+      <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" strokeWidth="2" />
+      <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="2" />
+      <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" />
+    </svg>
+  );
+}
+
+function ThreadsIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
+      <path d="M17.8 10.7c-.35-4.2-2.75-6.7-6.25-6.7-3.75 0-6.45 2.95-6.45 8s2.82 8 7.12 8c3.18 0 5.58-1.7 5.58-4.42 0-2.38-1.75-3.75-5.1-3.95-1.78-.1-2.75.6-2.75 1.75 0 1.02.78 1.67 1.95 1.67 1.5 0 2.45-.9 2.45-2.4 0-2.12-1.58-3.48-3.98-3.48" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M16.1 8.45c1.82.45 3.05 1.48 3.58 3.08" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function TikTokIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M15.2 2.75c.35 2.5 1.75 4.1 4.05 4.35v3.15a7.25 7.25 0 0 1-4-1.25v5.85c0 3.55-2.35 6.4-5.9 6.4-3.15 0-5.6-2.12-5.6-5.12 0-3.25 2.62-5.35 6.15-5.1v3.18c-1.45-.28-2.75.48-2.75 1.8 0 1.12.9 1.88 2.1 1.88 1.55 0 2.45-1.05 2.45-3.05V2.75h3.5Z" />
+    </svg>
+  );
+}
+
+function LinkedinIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M6.45 8.75H3.2V21h3.25V8.75ZM4.82 3A1.88 1.88 0 1 0 4.8 6.75 1.88 1.88 0 0 0 4.82 3Zm16 10.98c0-3.28-1.75-5.5-4.6-5.5-1.9 0-3.08 1.05-3.55 2.05V8.75H9.55V21h3.25v-6.45c0-1.7.9-2.72 2.25-2.72 1.28 0 2 .9 2 2.65V21h3.25v-7.02Z" />
+    </svg>
+  );
+}
 
 // Hero Illustration: Renders a central B&W avatar and floating connected BA concept cards.
 function HeroIllustration() {
@@ -244,57 +288,74 @@ function VideoMockup() {
 }
 
 export default function Home() {
+  const socialLinks = [
+    { name: "Facebook", href: siteConfig.author.facebook, icon: FacebookIcon },
+    { name: "Instagram", href: siteConfig.author.instagram, icon: InstagramIcon },
+    { name: "Threads", href: "https://www.threads.net", icon: ThreadsIcon },
+    { name: "TikTok", href: "https://www.tiktok.com", icon: TikTokIcon },
+    { name: "LinkedIn", href: siteConfig.author.linkedin, icon: LinkedinIcon },
+  ];
+
   return (
     <div className="w-full bg-[#F5F5F5] dark:bg-[#09090B] text-zinc-950 dark:text-zinc-50 transition-colors">
-      
+
       {/* 1. HERO SECTION */}
       <section className="relative py-16 md:py-24 border-b border-zinc-200 dark:border-zinc-850 overflow-hidden">
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            
+
             {/* Left Column */}
             <div className="lg:col-span-7 flex flex-col items-start gap-6">
               {/* Little Badge Label */}
               <span className="inline-block px-3 py-1 border border-black dark:border-white text-xs font-bold uppercase tracking-widest text-black dark:text-white bg-white dark:bg-zinc-900 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] dark:shadow-[2px_2px_0px_0px_rgba(255,255,255,1)]">
-                ERP • EduTech • Business Analysis
+                MIDDLE BA - JUNIOR FE DEV - FRESHER PM
+
               </span>
 
               {/* Title heading */}
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-black dark:text-white">
-                Xin chào, tôi là Friday.<br />
-                Tôi biến các quy trình nghiệp vụ phức tạp thành yêu cầu phần mềm rõ ràng.
+              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-black dark:text-white">
+                Xin chào, mình là Alex Tran
+
               </h1>
 
               {/* Description Paragraph */}
               <p className="text-base sm:text-lg leading-relaxed text-zinc-650 dark:text-zinc-400 max-w-xl font-medium">
-                Tôi chia sẻ kiến thức Business Analysis, quy trình nghiệp vụ, BPMN, ERD, User Story và các case study thực tế từ dự án ERP và Education.
+                Mình hiện là một Middle Business Analyst làm việc tại Hà Nội.<br />
+                Mình thích chia sẻ các kiến thức về công việc, định hướng và hành trình về ngành nghề của mình.<br />
+                Hãy liên hệ với mình khi bạn có quan tâm. Rất vui được làm quen với bạn.
               </p>
 
               {/* Call-to-actions */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto">
-                <Link 
-                  href="#articles" 
+                <Link
+                  href="#articles"
                   className="inline-flex items-center justify-center px-6 py-3 border border-black dark:border-white bg-black dark:bg-white text-sm font-bold uppercase tracking-widest text-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,0.15)] dark:hover:shadow-[4px_4px_0px_0px_rgba(255,255,255,0.15)] transition-all text-center"
                 >
                   Đọc bài viết
                 </Link>
-                <Link 
-                  href="#case-study" 
+                <Link
+                  href="#case-study"
                   className="inline-flex items-center justify-center px-6 py-3 border border-black dark:border-white bg-transparent text-sm font-bold uppercase tracking-widest text-black dark:text-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all text-center"
                 >
                   Xem Case Study
                 </Link>
               </div>
 
-              {/* Skills / Keywords list */}
+              {/* Social links */}
               <div className="flex flex-wrap gap-2 pt-2">
-                {["BPMN", "ERD", "User Story", "UAT", "BRD", "SRS"].map((skill) => (
-                  <span 
-                    key={skill}
-                    className="px-2.5 py-1 border border-zinc-300 dark:border-zinc-800 rounded-none text-xs font-mono font-bold tracking-tight text-zinc-650 dark:text-zinc-400 bg-white/50 dark:bg-zinc-900/50"
+                {socialLinks.map(({ name, href, icon: Icon }) => (
+                  <a
+                    key={name}
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Mở ${name}`}
+                    title={name}
+                    className="inline-flex h-9 items-center gap-2 border border-zinc-300 bg-white/60 px-3 text-xs font-mono font-bold tracking-tight text-zinc-700 transition-all hover:border-black hover:bg-black hover:text-white dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-300 dark:hover:border-white dark:hover:bg-white dark:hover:text-black"
                   >
-                    #{skill}
-                  </span>
+                    <Icon className="h-4 w-4 shrink-0" />
+                    <span>{name}</span>
+                  </a>
                 ))}
               </div>
             </div>
@@ -320,12 +381,12 @@ export default function Home() {
               { title: "User Story", tag: "Phạm vi Agile", icon: <FileText className="w-5 h-5" /> },
               { title: "UAT", tag: "Xác minh & Nghiệm thu", icon: <CheckCircle2 className="w-5 h-5" /> }
             ].map((stat, i) => (
-              <div 
+              <div
                 key={stat.title}
                 className="group p-5 border border-zinc-200 dark:border-zinc-800 bg-[#F9F9F9] dark:bg-zinc-900 hover:border-black dark:hover:border-white transition-all duration-300 flex flex-col justify-between items-start gap-4"
               >
                 <div className="flex items-center justify-between w-full">
-                  <span className="text-[10px] font-mono font-black text-zinc-400 dark:text-zinc-550">0{i+1}</span>
+                  <span className="text-[10px] font-mono font-black text-zinc-400 dark:text-zinc-550">0{i + 1}</span>
                   <div className="text-zinc-700 dark:text-zinc-300 group-hover:text-black dark:group-hover:text-white transition-colors">
                     {stat.icon}
                   </div>
@@ -376,7 +437,7 @@ export default function Home() {
                 icon: <FileText className="w-8 h-8 text-zinc-300 stroke-[1.5]" />
               }
             ].map((card, i) => (
-              <div 
+              <div
                 key={card.title}
                 className="p-8 bg-zinc-900/60 dark:bg-zinc-900 border border-zinc-800 hover:border-zinc-650 transition-all flex flex-col gap-6"
               >
@@ -384,7 +445,7 @@ export default function Home() {
                   <div className="p-3 border border-zinc-850 bg-black/40">
                     {card.icon}
                   </div>
-                  <span className="text-2xl font-black font-mono text-zinc-700">0{i+1}</span>
+                  <span className="text-2xl font-black font-mono text-zinc-700">0{i + 1}</span>
                 </div>
                 <div className="space-y-2">
                   <h3 className="text-lg font-extrabold tracking-tight text-white">{card.title}</h3>
@@ -400,14 +461,14 @@ export default function Home() {
       <section id="about" className="py-20 md:py-28 border-b border-zinc-200 dark:border-zinc-850 bg-white dark:bg-zinc-900">
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            
+
             {/* Left Column: Portrait Polaroid card */}
             <div className="lg:col-span-5 flex justify-center">
               <div className="w-full max-w-[360px] bg-[#F5F5F5] dark:bg-zinc-800 border border-black dark:border-zinc-700 p-4 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] dark:shadow-[6px_6px_0px_0px_rgba(255,255,255,0.8)]">
                 {/* Polaroid content: vector sketch outline */}
                 <div className="w-full aspect-square border border-black/20 bg-white dark:bg-zinc-950 flex items-center justify-center p-6 overflow-hidden relative">
                   <div className="absolute inset-0 bg-[linear-gradient(to_right,#00000006_1px,transparent_1px),linear-gradient(to_bottom,#00000006_1px,transparent_1px)] bg-[size:10px_10px] pointer-events-none"></div>
-                  
+
                   {/* Schematic sketch diagram for personal photo placeholder */}
                   <svg className="w-full h-full text-black dark:text-white" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="1.5">
                     <rect x="10" y="10" width="80" height="80" rx="3" strokeWidth="1" strokeDasharray="3 3" />
@@ -418,14 +479,14 @@ export default function Home() {
                     <circle cx="20" cy="25" r="4" fill="black" />
                     <line x1="20" y1="29" x2="20" y2="40" strokeWidth="1" />
                     <rect x="14" y="40" width="12" height="8" rx="1" fill="white" stroke="currentColor" strokeWidth="1" />
-                    
+
                     <circle cx="80" cy="25" r="4" fill="white" stroke="currentColor" strokeWidth="1.5" />
                     <line x1="80" y1="29" x2="80" y2="45" strokeWidth="1" />
                     <path d="M74 45 L86 45 L80 54 Z" fill="white" stroke="currentColor" strokeWidth="1" />
                   </svg>
                 </div>
                 <div className="pt-4 pb-2 text-center font-mono">
-                  <p className="text-xs font-black tracking-widest text-black dark:text-white">FRIDAY BA</p>
+                  <p className="text-xs font-black tracking-widest text-black dark:text-white">Alex Tran</p>
                   <p className="text-[9px] uppercase tracking-widest text-zinc-550 dark:text-zinc-400 mt-1 font-extrabold">TỪ NĂM 2020 • ERP / EDUTECH</p>
                 </div>
               </div>
@@ -459,8 +520,8 @@ export default function Home() {
                 ))}
               </div>
 
-              <Link 
-                href="/about" 
+              <Link
+                href="/about"
                 className="mt-4 inline-flex items-center gap-2 group text-xs font-bold uppercase tracking-widest text-black dark:text-white border-b-2 border-black dark:border-white pb-1 hover:text-zinc-550 dark:hover:text-zinc-350 transition-all"
               >
                 Xem thêm về tôi
@@ -511,7 +572,7 @@ export default function Home() {
                 mockup: <VideoMockup />
               }
             ].map((project) => (
-              <div 
+              <div
                 key={project.title}
                 className="group flex flex-col border border-zinc-800 bg-zinc-900/40 dark:bg-zinc-900 hover:border-zinc-650 transition-all p-5"
               >
@@ -533,7 +594,7 @@ export default function Home() {
                       {project.desc}
                     </p>
                   </div>
-                  <Link 
+                  <Link
                     href={`/portfolio`}
                     className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-zinc-300 hover:text-white transition-colors"
                   >
@@ -559,8 +620,8 @@ export default function Home() {
                 Bài viết mới nhất
               </h2>
             </div>
-            <Link 
-              href="/blog" 
+            <Link
+              href="/blog"
               className="inline-flex items-center gap-2 group text-xs font-bold uppercase tracking-widest text-black dark:text-white border-b-2 border-black dark:border-white pb-1 hover:text-zinc-550 dark:hover:text-zinc-350 transition-all self-start md:self-auto"
             >
               Tất cả bài viết
@@ -589,7 +650,7 @@ export default function Home() {
                 readTime: "10 phút đọc"
               }
             ].map((art) => (
-              <article 
+              <article
                 key={art.title}
                 className="group flex flex-col justify-between p-6 border border-zinc-200 dark:border-zinc-800 bg-[#FBFBFB] dark:bg-zinc-950 hover:border-black dark:hover:border-white transition-all shadow-[0px_0px_0px_rgba(0,0,0,0.1)] hover:shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] dark:hover:shadow-[5px_5px_0px_0px_rgba(255,255,255,0.85)]"
               >
@@ -605,7 +666,7 @@ export default function Home() {
                     {art.desc}
                   </p>
                 </div>
-                <Link 
+                <Link
                   href={`/blog`}
                   className="inline-flex items-center gap-1 group text-xs font-bold uppercase tracking-wider text-black dark:text-white mt-6 pt-4 border-t border-zinc-150 dark:border-zinc-850 hover:text-zinc-600 dark:hover:text-zinc-350 transition-colors"
                 >
@@ -656,7 +717,7 @@ export default function Home() {
                 icon: <CheckCircle2 className="w-5 h-5 text-black dark:text-white" />
               }
             ].map((resource) => (
-              <div 
+              <div
                 key={resource.title}
                 className="p-6 border border-zinc-200 dark:border-zinc-850 bg-white dark:bg-zinc-900 hover:border-black dark:hover:border-white transition-colors flex flex-col justify-between gap-4"
               >
@@ -671,7 +732,7 @@ export default function Home() {
                     {resource.desc}
                   </p>
                 </div>
-                <button 
+                <button
                   onClick={() => alert(`Đang tải tài liệu: ${resource.title}`)}
                   className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-black dark:text-white border-b border-black dark:border-white pb-0.5 hover:opacity-70 transition-opacity self-start mt-2"
                 >
@@ -690,7 +751,7 @@ export default function Home() {
           <div className="relative border-2 border-black dark:border-white bg-black text-white dark:bg-zinc-950 p-8 md:p-16 flex flex-col items-center text-center gap-6 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] dark:shadow-[8px_8px_0px_0px_rgba(255,255,255,0.95)] overflow-hidden">
             {/* Background design accents */}
             <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:20px_20px] pointer-events-none"></div>
-            
+
             <span className="relative z-10 inline-block px-3 py-1 border border-zinc-700 text-[10px] uppercase font-mono font-bold tracking-widest text-zinc-400">
               Kết nối
             </span>
@@ -704,14 +765,14 @@ export default function Home() {
             </p>
 
             <div className="relative z-10 flex flex-col sm:flex-row items-center gap-4 mt-4 w-full sm:w-auto">
-              <a 
+              <a
                 href="mailto:friday.ba@gmail.com"
                 className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 border border-white bg-white text-xs font-bold uppercase tracking-wider text-black hover:bg-zinc-200 transition-colors"
               >
                 Liên hệ với tôi
               </a>
-              <a 
-                href="https://linkedin.com/in/friday-ba" 
+              <a
+                href="https://linkedin.com/in/friday-ba"
                 target="_blank"
                 rel="noreferrer"
                 className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 border border-white bg-transparent text-xs font-bold uppercase tracking-wider text-white hover:bg-white hover:text-black transition-colors"

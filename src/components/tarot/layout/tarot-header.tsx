@@ -45,11 +45,9 @@ export function TarotHeader() {
             <Compass className="h-9 w-9 text-[#f5f5f5] transition-transform duration-500 group-hover:rotate-45" strokeWidth={1.5} />
             <div className="flex flex-col">
               <span className="font-cormorant text-xl tracking-wider font-semibold text-[#f5f5f5]">
-                FRIDAY TAROT
+                ALEX ĐỌC TAROT
               </span>
-              <span className="text-[8px] font-sans tracking-[0.25em] text-[#f5f5f5] font-bold uppercase leading-none">
-                Academic Practice
-              </span>
+
             </div>
           </Link>
 

@@ -16,7 +16,7 @@ export function TarotReaderIntro() {
     <section className="py-20 md:py-28 bg-[#101010] relative border-b border-[#242424]">
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          
+
           {/* Left Portrait Placeholder Card */}
           <div className="lg:col-span-5 flex justify-center">
             <Reveal delay={0.2} className="w-full max-w-[380px]">
@@ -24,37 +24,37 @@ export function TarotReaderIntro() {
                 {/* Visual Frame */}
                 <div className="w-full aspect-square border border-[#242424]/60 bg-[#0d0d0d] flex items-center justify-center p-6 relative overflow-hidden">
                   <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff02_1px,transparent_1px),linear-gradient(to_bottom,#ffffff02_1px,transparent_1px)] bg-[size:15px_15px] pointer-events-none"></div>
-                  
+
                   {/* Stylized Abstract Constellation Sketch */}
                   <svg className="w-full h-full text-[#f5f5f5]" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="1">
                     <circle cx="50" cy="50" r="35" strokeDasharray="2 2" opacity="0.4" />
                     <line x1="50" y1="15" x2="50" y2="85" opacity="0.3" />
                     <line x1="15" y1="50" x2="85" y2="50" opacity="0.3" />
-                    
+
                     {/* Star nodes */}
                     <circle cx="50" cy="15" r="2" fill="currentColor" />
                     <circle cx="50" cy="85" r="2" fill="currentColor" />
                     <circle cx="15" cy="50" r="2" fill="currentColor" />
                     <circle cx="85" cy="50" r="2" fill="currentColor" />
-                    
+
                     <circle cx="30" cy="30" r="1.5" fill="currentColor" />
                     <circle cx="70" cy="70" r="1.5" fill="currentColor" />
                     <circle cx="70" cy="30" r="1.5" fill="currentColor" />
                     <circle cx="30" cy="70" r="1.5" fill="currentColor" />
-                    
+
                     {/* Connecting lines */}
                     <path d="M50 15 L70 30 L85 50 L70 70 L50 85 L30 70 L15 50 L30 30 Z" strokeWidth="0.5" opacity="0.6" />
-                    
+
                     {/* Center Sun/Eye shape */}
                     <circle cx="50" cy="50" r="8" fill="none" strokeWidth="1.5" />
                     <path d="M40 50 C40 50, 47 42, 50 42 C53 42, 60 50, 60 50 C60 50, 53 58, 50 58 C47 58, 40 50, 40 50 Z" strokeWidth="1" />
                     <circle cx="50" cy="50" r="3" fill="currentColor" />
                   </svg>
                 </div>
-                
+
                 <div className="pt-5 pb-1 text-center font-sans space-y-1">
-                  <p className="text-sm font-semibold tracking-[0.2em] text-[#f5f5f5] uppercase">FRIDAY TAROT READER</p>
-                  <p className="text-[10px] uppercase tracking-widest text-[#f5f5f5] font-bold">Thực Hành Phản Tư & Nghiên Cứu Biểu Tượng</p>
+                  <p className="text-sm font-semibold tracking-[0.2em] text-[#f5f5f5] uppercase">ALEX TAROT READER</p>
+                  <p className="text-[10px] uppercase tracking-widest text-[#f5f5f5] font-bold">NGHIÊN CỨU LÁ BÀI & ĐÓN NHẬN THÔNG ĐIỆP</p>
                 </div>
               </div>
             </Reveal>

@@ -17,7 +17,7 @@ export function SiteHeader() {
           {/* Logo Section */}
           <Link href="/" className="flex flex-col justify-center leading-none group">
             <span className="font-sans text-lg font-extrabold tracking-tight text-black dark:text-white transition-colors">
-              Friday BA
+              Alex Tran
             </span>
             <span className="text-[10px] uppercase font-bold tracking-widest text-zinc-500 dark:text-zinc-400 mt-0.5">
               Business Analyst

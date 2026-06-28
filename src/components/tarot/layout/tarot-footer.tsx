@@ -55,7 +55,7 @@ export function TarotFooter() {
               </li>
               <li>
                 <Link href="/" className="hover:text-[#f5f5f5] transition-colors">
-                  Trở lại Friday BA
+                  Trở lại Alex Tran
                 </Link>
               </li>
             </ul>

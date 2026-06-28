@@ -18,21 +18,21 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "Friday Tarot | Tarot học thuật và thực hành phản tư",
-    template: "%s | Friday Tarot"
+    default: "ALEX ĐỌC TAROT",
+    template: "%s | Alex đọc tarot"
   },
   description: "Khám phá Tarot qua biểu tượng, đối thoại và phản tư. Tìm hiểu kiến thức Tarot học thuật và đặt lịch trải bài cá nhân trong không gian riêng tư, tôn trọng.",
   openGraph: {
-    title: "Friday Tarot | Tarot học thuật và thực hành phản tư",
+    title: "ALEX ĐỌC TAROT",
     description: "Khám phá Tarot qua biểu tượng, đối thoại và phản tư. Tìm hiểu kiến thức Tarot học thuật và đặt lịch trải bài cá nhân trong không gian riêng tư, tôn trọng.",
     url: "https://friday-portfolio.vercel.app/tarot",
-    siteName: "Friday Tarot",
+    siteName: "Alex_Tarot",
     locale: "vi_VN",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Friday Tarot | Tarot học thuật và thực hành phản tư",
+    title: "ALEX ĐỌC TAROT",
     description: "Khám phá Tarot qua biểu tượng, đối thoại và phản tư. Tìm hiểu kiến thức Tarot học thuật và đặt lịch trải bài cá nhân trong không gian riêng tư, tôn trọng.",
   },
   robots: {

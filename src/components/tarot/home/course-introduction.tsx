@@ -36,7 +36,7 @@ export function CourseIntroduction() {
             ))}
           </div>
         </div>
-        <Link href="/tarot/hoc-78-la" className="mt-8 inline-flex">
+        <Link href="/tarot/hoc-78-la" className="inline-flex">
           <TarotButton>Khám phá chương trình</TarotButton>
         </Link>
       </Container>

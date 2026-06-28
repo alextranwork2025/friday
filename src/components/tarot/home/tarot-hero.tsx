@@ -10,7 +10,7 @@ export function TarotHero() {
     <section className="relative min-h-[90vh] flex items-center justify-center py-16 md:py-24 overflow-hidden bg-gradient-to-b from-[#050505] to-[#101010]">
       {/* Background Graphic Accents */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#242424_1px,transparent_1px),linear-gradient(to_bottom,#242424_1px,transparent_1px)] bg-[size:50px_50px] opacity-[0.2] pointer-events-none"></div>
-      
+
       {/* Astronomy Wheel SVG Accent (Absolute Background) */}
       <div className="absolute right-[-10%] top-[10%] w-[600px] h-[600px] text-[#f5f5f5]/5 select-none pointer-events-none">
         <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" strokeWidth="0.5">
@@ -26,25 +26,25 @@ export function TarotHero() {
 
       <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          
+
           {/* Left Content Column */}
           <div className="lg:col-span-7 space-y-6 md:space-y-8">
             <Reveal delay={0.1}>
               <span className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 border border-white/30 text-[10px] sm:text-xs font-semibold tracking-[0.25em] text-[#b3b3b3] uppercase">
                 <Sparkles className="h-3 w-3 text-[#f5f5f5] " />
-                TAROT HỌC THUẬT VÀ THỰC HÀNH PHẢN TƯ
+                Lắng nghe câu chuyện của bạn và thông điệp của lá bài
               </span>
             </Reveal>
 
             <Reveal delay={0.2} yOffset={25}>
               <h1 className="text-4xl sm:text-5xl md:text-6xl font-cormorant font-medium text-[#f5f5f5] leading-tight">
-                Hiểu từng lá bài. <span className="text-[#f5f5f5] italic">Lắng nghe từng câu hỏi.</span>
+                SỨ MỆNH MANG THÔNG ĐIỆP CỦA TAROT TỚI CHO BẠN
               </h1>
             </Reveal>
 
             <Reveal delay={0.3}>
               <p className="text-sm sm:text-base text-[#b3b3b3] leading-relaxed max-w-xl font-sans font-light">
-                Khám phá Tarot qua 78 bài học ngắn, hệ thống biểu tượng và những câu hỏi phản tư. Mỗi bài học giúp bạn hiểu một lá bài theo cách rõ ràng, có cấu trúc và dễ ứng dụng.
+                Xin chào. Mình là Alex, một tarot reader với hơn 4 năm kinh nghiệm xem bài chuyên nghiệp cho hơn 100 khách hàng. Mình luôn sẵn lòng trải bài cho bạn trực tiếp tại Hà Nội và trực tuyến nếu bạn có nhu cầu. Ngoài ra, mình thích chia sẻ các kiến thức và câu chuyện xung quanh tarot.
               </p>
             </Reveal>
 
@@ -67,10 +67,10 @@ export function TarotHero() {
             <Reveal delay={0.5} className="pt-6 border-t border-[#242424]/50">
               <div className="grid grid-cols-2 gap-y-4 gap-x-6 sm:grid-cols-4">
                 {[
-                  "Học thuật",
+                  "Chuyên nghiệp",
+                  "Chuyên môn",
                   "Bảo mật",
-                  "Không phán xét",
-                  "Không áp đặt"
+                  "Uy tín"
                 ].map((indicator, index) => (
                   <div key={index} className="flex items-center gap-2 text-xs text-[#b3b3b3]">
                     <ShieldCheck className="h-4.5 w-4.5 text-[#f5f5f5] flex-shrink-0" />
